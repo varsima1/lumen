@@ -65,20 +65,36 @@ try {
 
 // Carry along only media actually referenced by public responses.
 const uploads = path.resolve(process.env.PREVIEW_UPLOAD_DIR || path.join(root, '../server/uploads'));
-const media = new Set();
-const visit = (value) => {
-  if (typeof value === 'string' && value.startsWith('/uploads/')) media.add(value);
-  else if (value && typeof value === 'object') Object.values(value).forEach(visit);
+const media = new Map();
+const { default: sharp } = await import('sharp');
+const { PRODUCTS } = await load('admin-back/src/seeds/sampleCatalog.js');
+const { ARTWORK } = await load('admin-back/src/seeds/artwork.js');
+const visit = (value, filename) => {
+  if (typeof value === 'string' && value.startsWith('/uploads/')) media.set(value, filename);
+  else if (value && typeof value === 'object') Object.values(value).forEach((child) => visit(child, value.filename || filename));
 };
 const publicData = JSON.parse(JSON.stringify(snapshot));
 visit(publicData);
-for (const url of media) {
+for (const [url, filename] of media) {
   const relative = url.slice('/uploads/'.length);
   const source = path.resolve(uploads, relative);
   if (!source.startsWith(uploads + path.sep)) throw new Error('Invalid media path');
   const target = path.join(root, 'public/preview-media', relative);
   await mkdir(path.dirname(target), { recursive: true });
-  await copyFile(source, target);
+  if (existsSync(source)) await copyFile(source, target);
+  else {
+    const original = path.join(sourceRoot, 'admin-back/src/seeds/photos', filename || 'missing');
+    let input;
+    if (existsSync(original)) input = original;
+    else {
+      const product = PRODUCTS.find((item) => item.sku.toLowerCase() + '.png' === filename);
+      if (!product?.art) throw new Error('Missing public preview media: ' + filename);
+      const [kind, options] = product.art;
+      input = ARTWORK[kind](options);
+    }
+    const width = Number(/-(\d+)\.webp$/.exec(url)?.[1]) || 1600;
+    await sharp(input).resize({ width, withoutEnlargement: true }).webp({ quality: 85 }).toFile(target);
+  }
 }
 const json = JSON.stringify(publicData, (_key, value) =>
   typeof value === 'string' && value.startsWith('/uploads/') ? value.replace('/uploads/', '/preview-media/') : value);
