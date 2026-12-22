@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
+  "framework": "vite",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build:vercel"
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/client",
+  "rewrites": [
+    { "source": "/((?!assets/|photos/|brand/|preview-media/).*)", "destination": "/index.html" }
+  ]
 }

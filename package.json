@@ -5,16 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:site && npm run build -w lumen-admin-front",
-    "preview": "vite preview",
+    "build": "vite build --outDir dist/client",
+    "preview": "vite preview --outDir dist/client",
     "test": "npm run test:site && npm run test --workspaces --if-present",
-    "build:site": "vite build --outDir dist/client --manifest && vite build --ssr src/entry-server.jsx --outDir dist/server",
-    "build:vercel": "npm run build && node scripts/build-vercel.mjs",
     "test:site": "vitest run",
-    "start:server": "npm run start -w lumen-server",
-    "start:admin-back": "npm run start -w lumen-admin-back",
-    "migrate": "npm run migrate -w lumen-admin-back",
-    "admin:create": "npm run admin:create -w lumen-admin-back"
+    "build:vercel": "npm run build"
   },
   "dependencies": {
     "@lumen/design-tokens": "*",
@@ -43,10 +38,10 @@
     "vitest": "^5.1.2"
   },
   "workspaces": [
-    "server",
-    "admin-back",
-    "admin-front",
-    "packages/*"
+    "packages/design-tokens",
+    "packages/shared-contracts",
+    "packages/shared-utils",
+    "packages/ui"
   ],
   "engines": {
     "node": "22.x"

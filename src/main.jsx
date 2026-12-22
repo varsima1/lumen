@@ -9,6 +9,15 @@ const container = document.getElementById('root');
 const queryClient = createQueryClient();
 
 async function start() {
+  // The standalone Vercel preview uses checked-in public content, without an API server.
+  if (import.meta.env.VITE_STANDALONE_PREVIEW === 'true') {
+    const [{ setClientFetch }, { createPreviewTransport }, { default: content }] = await Promise.all([
+      import('@lumen/shared-utils/api'),
+      import('./preview/transport.js'),
+      import('./preview/public-content.json'),
+    ]);
+    setClientFetch(createPreviewTransport(content));
+  }
   const [{ PublicApp }, { messagesQuery }, { languageFrom, routeFor }] = await Promise.all([
     import('./app/PublicApp.jsx'),
     import('./lib/messages.js'),

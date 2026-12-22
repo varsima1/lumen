@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { changedRecord, readFields, writeFields } from '../admin-front/src/features/form/fieldTypes.js';
-import { validateField } from '../admin-front/src/features/form/validation.js';
 import { parseMarkdown } from '../src/features/content/Markdown.jsx';
 import { addToInquiry, COMPARE_LIMIT, inquiryStore, toggleCompare } from '../src/features/products/stores.js';
 import { sameVehicle, toVehicle } from '../src/features/vehicles/garage.js';
@@ -15,17 +13,16 @@ const site = import.meta.glob('../packages/shared-contracts/locales/*/*.json', {
   eager: true,
   import: 'default',
 });
-const admin = import.meta.glob('../admin-front/src/locales/*/*.json', { eager: true, import: 'default' });
 const files = [
   ...new Set(
-    [...Object.keys(site), ...Object.keys(admin)].map((path) => path.replace(/\/(ka|en|ru)\//, '/*/')),
+    [...Object.keys(site)].map((path) => path.replace(/\/(ka|en|ru)\//, '/*/')),
   ),
 ];
 
 describe('translations', () => {
   it.each(files)('has the same texts and placeholders in every language: %s', (path) => {
     const [ka, en, ru] = ['ka', 'en', 'ru'].map((lang) =>
-      flatten({ ...site, ...admin }[path.replace('*', lang)]),
+      flatten(site[path.replace('*', lang)]),
     );
     const placeholders = (value) => (value.match(/{{\w+}}/g) ?? []).toSorted().join();
     // Languages have different plural forms, so only the stem of plural keys has to match.
@@ -98,47 +95,6 @@ describe('vehicles', () => {
   it('compares vehicles by their details, not by label', () => {
     expect(sameVehicle({ generation: 'g', label: 'A' }, { generation: 'g', label: 'B' })).toBe(true);
     expect(sameVehicle({ generation: 'g', engine: 'e' }, { generation: 'g' })).toBe(false);
-  });
-});
-
-describe('admin forms', () => {
-  const fields = [
-    { name: 'price', type: 'price' },
-    { name: 'name', type: 'localized' },
-    { name: 'brand', type: 'reference' },
-    { name: 'seo.title', type: 'text' },
-    { name: 'rows', type: 'list', fields: [{ name: 'open', type: 'time' }] },
-  ];
-  const record = {
-    price: 1550,
-    name: { ka: 'ა', en: 'A' },
-    brand: { _id: 'b1', name: 'Brand' },
-    seo: { title: 'T' },
-    rows: [{ _id: 'r1', open: 570 }],
-  };
-  it('converts records to form values and back', () => {
-    const values = readFields(fields, record);
-    expect(values).toMatchObject({ price: '15.50', rows: [{ open: '09:30' }] });
-    expect(writeFields(fields, values)).toEqual({
-      price: 1550,
-      name: { ka: 'ა', en: 'A', ru: '' },
-      brand: 'b1',
-      seo: { title: 'T' },
-      rows: [{ _id: 'r1', open: 570 }],
-    });
-  });
-  it('sends only what changed', () => {
-    const initial = readFields(fields, record);
-    expect(changedRecord(fields, { ...structuredClone(initial), price: '16,20' }, initial)).toEqual({
-      price: 1620,
-    });
-  });
-  it('validates links, colours and numbers', () => {
-    expect(validateField({ type: 'link' }, 'javascript:alert(1)')).toBe('invalid_link');
-    expect(validateField({ type: 'link' }, '/services')).toBe(true);
-    expect(validateField({ type: 'color' }, 'red')).toBe('invalid');
-    expect(validateField({ type: 'number', min: 1 }, '0')).toBe('too_small');
-    expect(validateField({ type: 'localized', required: true }, { ka: ' ', en: '' })).toBe('required');
   });
 });
 

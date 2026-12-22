@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { deploymentConfig } from '../scripts/vercel-config.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
@@ -23,18 +22,17 @@ it('includes every internal dependency in the repository and links it locally in
   }
 });
 
-describe('Vercel routing', () => {
-  it.each(['public', 'admin'])('forwards every %s path and HTTP method to Express', (app) => {
-    expect(deploymentConfig({ LUMEN_APP: app, LUMEN_BACKEND_ORIGIN: 'https://backend.example.com' }))
-      .toEqual({ version: 3, routes: [{ src: '/(.*)', dest: 'https://backend.example.com/$1' }] });
+describe('static Vercel deployment', () => {
+  const config=JSON.parse(readFileSync('vercel.json','utf8'));
+  it('publishes only the client build', () => {
+    expect(config.framework).toBe('vite');
+    expect(config.outputDirectory).toBe('dist/client');
+    expect(config.buildCommand).toBe('npm run build');
+    expect(config.functions).toBeUndefined();
   });
-  it.each([undefined, 'http://backend.example.com', 'https://user:password@example.com',
-    'https://example.com/api', 'https://example.com?token=secret', 'https://localhost'])
-    ('rejects an invalid backend origin', (origin) => {
-      expect(() => deploymentConfig({ LUMEN_BACKEND_ORIGIN: origin })).toThrow();
-    });
-  it('rejects a self-referencing proxy', () => {
-    expect(() => deploymentConfig({ LUMEN_BACKEND_ORIGIN: 'https://site.vercel.app',
-      VERCEL_URL: 'site.vercel.app' })).toThrow();
+  it('supports direct visits to React routes', () => {
+    expect(config.rewrites[0].destination).toBe('/index.html');
+    expect(new RegExp('^'+config.rewrites[0].source+'$').test('/ka/products')).toBe(true);
+    expect(new RegExp('^'+config.rewrites[0].source+'$').test('/preview-media/image.webp')).toBe(false);
   });
 });

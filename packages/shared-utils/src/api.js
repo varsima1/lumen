@@ -68,11 +68,16 @@ export function createApi(transport) {
 }
 
 let serverTransport = null;
+let clientTransport = null;
 let csrfToken = null;
 
 /** The server renderer supplies its own transport to the shared `api` instance. */
 export const setServerFetch = (transport) => {
   serverTransport = transport;
+};
+/** Optional transport for a standalone frontend preview; normal builds keep using fetch. */
+export const setClientFetch = (transport) => {
+  clientTransport = transport;
 };
 export const setCsrfToken = (token) => {
   csrfToken = token;
@@ -80,7 +85,7 @@ export const setCsrfToken = (token) => {
 
 const browserTransport = createFetchTransport({ getCsrfToken: () => csrfToken });
 export const api = createApi((url, options) =>
-  serverTransport ? serverTransport(url) : browserTransport(url, options),
+  serverTransport ? serverTransport(url) : (clientTransport ?? browserTransport)(url, options),
 );
 
 export const downloadUrl = (path, params) => `${BASE_URL}${path}${toQuery(params)}`;
