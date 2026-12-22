@@ -1,0 +1,14 @@
+{
+  "nav": {
+    "home": "Главная",
+    "homeLink": "Lumen Automotive, главная страница",
+    "menu": "Меню",
+    "main": "Главное меню",
+    "skip": "Перейти к содержанию",
+    "allIn": "Все: {{name}}",
+    "allProducts": "Все товары",
+    "preferences": "Аккаунт, язык и тема",
+    "statistics": "Настройки статистики",
+    "otherServices": "Другие услуги"
+  }
+}

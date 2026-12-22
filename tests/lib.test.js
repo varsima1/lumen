@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { changedRecord, readFields, writeFields } from '../../admin-front/src/features/form/fieldTypes.js';
-import { validateField } from '../../admin-front/src/features/form/validation.js';
+import { changedRecord, readFields, writeFields } from '../admin-front/src/features/form/fieldTypes.js';
+import { validateField } from '../admin-front/src/features/form/validation.js';
 import { parseMarkdown } from '../src/features/content/Markdown.jsx';
 import { addToInquiry, COMPARE_LIMIT, inquiryStore, toggleCompare } from '../src/features/products/stores.js';
 import { sameVehicle, toVehicle } from '../src/features/vehicles/garage.js';
@@ -11,11 +11,11 @@ import { flatten } from '@lumen/shared-utils/flatten';
 import { buildSeoTags, renderSeoTags } from '../src/lib/seo.js';
 import { bootstrap } from './render.jsx';
 
-const site = import.meta.glob('../../packages/shared-contracts/locales/*/*.json', {
+const site = import.meta.glob('../packages/shared-contracts/locales/*/*.json', {
   eager: true,
   import: 'default',
 });
-const admin = import.meta.glob('../../admin-front/src/locales/*/*.json', { eager: true, import: 'default' });
+const admin = import.meta.glob('../admin-front/src/locales/*/*.json', { eager: true, import: 'default' });
 const files = [
   ...new Set(
     [...Object.keys(site), ...Object.keys(admin)].map((path) => path.replace(/\/(ka|en|ru)\//, '/*/')),

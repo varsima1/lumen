@@ -1,0 +1,21 @@
+{
+  "name": "@lumen/shared-utils",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.js"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lumen/shared-contracts": "*"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.108.9",
+    "i18next": "^27.2.16",
+    "react": "^19.3.1",
+    "react-i18next": "^18.0.4"
+  }
+}

@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@lumen/design-tokens/fonts.css';
+@import '@lumen/design-tokens/tokens.css';
+
+@source '../**/*.{js,jsx}';
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant data-open (&:where([data-state='open'], [data-open]:not([data-open='false'])));
+@custom-variant data-closed (&:where([data-state='closed'], [data-closed]:not([data-closed='false'])));
+@custom-variant data-checked (&:where([data-state='checked'], [data-state='indeterminate']));
+@custom-variant data-unchecked (&:where([data-state='unchecked']));
+@custom-variant data-active (&:where([data-state='active'], [data-active='true']));
+@custom-variant data-selected (&:where([data-selected='true']));
+@custom-variant data-horizontal (&:where([data-orientation='horizontal']));
+@custom-variant data-vertical (&:where([data-orientation='vertical']));
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--brand);
+    color: #fff;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10 3xl:max-w-[104rem];
+  }
+  .type-hero,
+  .type-title,
+  .type-page {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  /* Appearance settings chosen by administrators, set on <html>. */
+  [data-headings='text'] :is(.type-hero, .type-title, .type-page) {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-stretch: 100%;
+    text-transform: none;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  .type-hero {
+    font-size: clamp(2.5rem, 6.2vw, 6rem);
+    line-height: 0.98;
+  }
+  .type-page {
+    font-size: clamp(2rem, 4.4vw, 4rem);
+    line-height: 1;
+  }
+  .type-title {
+    font-size: clamp(1.75rem, 3.2vw, 3rem);
+    line-height: 1.02;
+  }
+  .type-item {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .type-figure {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The slant of the logo mark (14 degrees). */
+  .cut-slant {
+    --cut: clamp(3rem, 12vw, 11rem);
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+  }
+  /* Opens a picture along the same slant. Plain CSS: it runs without JavaScript and ends fully visible. */
+  .slant-open {
+    animation: slant-open 900ms var(--ease-out-quint) both;
+  }
+  @keyframes slant-open {
+    from {
+      clip-path: polygon(calc(62% + var(--cut, 0px) + 6rem) 0, 100% 0, 100% 100%, 62% 100%);
+    }
+    to {
+      clip-path: polygon(var(--cut, 0px) 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+  .prose-site {
+    @apply max-w-[68ch] space-y-4 leading-relaxed;
+  }
+  .prose-site h2 {
+    @apply pt-6 text-2xl font-semibold;
+  }
+  .prose-site h3 {
+    @apply pt-3 text-xl font-semibold;
+  }
+  .prose-site ul {
+    @apply list-disc space-y-1.5 pl-6 marker:text-brand-ink;
+  }
+  .prose-site ol {
+    @apply list-decimal space-y-1.5 pl-6 marker:font-semibold;
+  }
+  .prose-site a {
+    @apply font-medium underline decoration-brand-ink decoration-2 underline-offset-4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

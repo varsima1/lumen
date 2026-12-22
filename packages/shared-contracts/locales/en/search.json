@@ -1,0 +1,41 @@
+{
+  "search": {
+    "label": "Search the site",
+    "open": "Open search",
+    "placeholder": "Product, OEM number or vehicle",
+    "submit": "Search",
+    "clear": "Clear text",
+    "suggestions": "Suggestions",
+    "clearHistory": "Clear history",
+    "resultsFor": "Search results for “{{q}}”",
+    "corrected": "Showing results for:",
+    "noResults": "Nothing found for “{{q}}”",
+    "noResultsText": "Try a more general word or an OEM number, or write to us and we will help you look.",
+    "group": {
+      "history": "Recent searches",
+      "popular": "Popular searches",
+      "completions": "Similar words",
+      "vehicles": "Vehicles",
+      "products": "Products",
+      "categories": "Categories",
+      "brands": "Brands",
+      "services": "Services",
+      "posts": "Articles",
+      "corrected": "Did you mean:"
+    },
+    "all": "Search for “{{q}}”",
+    "help": {
+      "title": "What you can try",
+      "finder": "Find by vehicle",
+      "finderText": "Shows only products with a confirmed fit.",
+      "consultationText": "A specialist will help you look.",
+      "catalog": "The whole catalog"
+    },
+    "keys": {
+      "move": "move",
+      "open": "open",
+      "close": "close"
+    },
+    "promptTitle": "What are you looking for?"
+  }
+}

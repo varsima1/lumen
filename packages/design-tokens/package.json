@@ -1,0 +1,16 @@
+{
+  "name": "@lumen/design-tokens",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./fonts.css": "./src/fonts.css",
+    "./tokens.css": "./src/tokens.css",
+    "./motion": "./src/motion.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/google-sans": "^5.3.5",
+    "@fontsource-variable/noto-sans": "^5.3.1",
+    "@fontsource-variable/noto-sans-georgian": "^5.3.2"
+  }
+}

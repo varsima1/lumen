@@ -1,0 +1,153 @@
+{
+  "resource": {
+    "products": "Products",
+    "categories": "Categories",
+    "brands": "Brands",
+    "compatibility": "Compatibility",
+    "vehicle-makes": "Makes",
+    "vehicle-models": "Models",
+    "vehicle-generations": "Generations",
+    "vehicle-engines": "Engines",
+    "vehicle-specifications": "Specifications",
+    "services": "Services",
+    "bookings": "Bookings",
+    "inquiries": "Inquiries",
+    "customers": "Customers",
+    "posts": "Blog",
+    "faqs": "FAQ",
+    "offers": "Offers",
+    "banners": "Banners",
+    "pages": "Pages",
+    "menus": "Menus",
+    "locations": "Locations",
+    "synonyms": "Search synonyms",
+    "redirects": "Redirects",
+    "staff": "Staff",
+    "roles": "Roles",
+    "audit": "Audit log"
+  },
+  "new": {
+    "products": "New product",
+    "categories": "New category",
+    "brands": "New brand",
+    "compatibility": "New compatibility record",
+    "vehicle-makes": "New make",
+    "vehicle-models": "New model",
+    "vehicle-generations": "New generation",
+    "vehicle-engines": "New engine",
+    "vehicle-specifications": "New specification",
+    "services": "New service",
+    "posts": "New article",
+    "faqs": "New question",
+    "offers": "New offer",
+    "banners": "New banner",
+    "pages": "New page",
+    "locations": "New location",
+    "synonyms": "New synonyms",
+    "redirects": "New redirect",
+    "staff": "New staff member",
+    "roles": "New role"
+  },
+  "table": {
+    "search": "Search",
+    "all": "All",
+    "view": "View",
+    "current": "Current",
+    "archived": "Archive",
+    "total": "Total: {{count}}",
+    "actions": "Actions",
+    "bulk": "Actions for selected rows",
+    "select": "Select row",
+    "selectAll": "Select all rows",
+    "selected": "Selected: {{count}}",
+    "emptyTitle": "No records found",
+    "emptyText": "Change the search or the filters.",
+    "searchIn": "Search: {{name}}",
+    "archiveEmpty": "The archive is empty",
+    "archiveEmptyText": "Archived records are kept here until you restore or delete them."
+  },
+  "publishStatus": {
+    "draft": "Draft",
+    "published": "Published"
+  },
+  "requestType": {
+    "inquiry": "Product inquiry",
+    "consultation": "Consultation",
+    "contact": "Contact message"
+  },
+  "attributeType": {
+    "text": "Text",
+    "number": "Number",
+    "boolean": "Yes / no",
+    "select": "One from a list",
+    "multiselect": "Several from a list"
+  },
+  "placement": {
+    "home": "Home page",
+    "catalog": "Catalog",
+    "services": "Services"
+  },
+  "network": {
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "tiktok": "TikTok",
+    "linkedin": "LinkedIn",
+    "telegram": "Telegram",
+    "x": "X"
+  },
+  "language": {
+    "ka": "Georgian",
+    "en": "English",
+    "ru": "Russian"
+  },
+  "menu": {
+    "header": "Header menu",
+    "footer": "Footer menu",
+    "legal": "Legal links"
+  },
+  "usage": {
+    "products": "products",
+    "categories": "categories",
+    "brands": "brands",
+    "services": "services",
+    "posts": "articles",
+    "offers": "offers",
+    "banners": "banners",
+    "pages": "pages",
+    "settings": "settings",
+    "compatibility": "compatibility",
+    "models": "models",
+    "generations": "generations",
+    "engines": "engines",
+    "specifications": "specifications",
+    "bookings": "bookings",
+    "staff": "staff"
+  },
+  "auditAction": {
+    "create": "Created",
+    "update": "Updated",
+    "archive": "Archived",
+    "restore": "Restored",
+    "delete": "Deleted",
+    "import": "Import",
+    "login": "Signed in"
+  },
+  "link": {
+    "productCompatibility": "Compatibility records",
+    "engineSpecifications": "Engine specifications",
+    "customer": "Customer account"
+  },
+  "radius": {
+    "sharp": "Sharp",
+    "soft": "Slightly rounded"
+  },
+  "headings": {
+    "display": "Display capitals",
+    "text": "Same as the text"
+  },
+  "heroHeight": {
+    "standard": "Standard",
+    "compact": "Compact"
+  }
+}

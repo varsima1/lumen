@@ -1,0 +1,10 @@
+@import '@lumen/ui/globals.css';
+@source '../**/*.{js,jsx}';
+
+@layer components {
+  /* Titles of a working screen are smaller than those of the public site. */
+  .type-screen {
+    font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+    line-height: 1.05;
+  }
+}

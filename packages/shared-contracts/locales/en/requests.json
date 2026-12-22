@@ -1,0 +1,81 @@
+{
+  "inquiry": {
+    "title": "Inquiry list",
+    "explain": "This is an inquiry, not an order. A manager confirms price and stock; nothing is paid on the website.",
+    "add": "Add to inquiry",
+    "added": "{{name}} added to your inquiry",
+    "open": "View",
+    "quantity": "Quantity",
+    "less": "Decrease",
+    "more": "Increase",
+    "remove": "Remove {{name}}",
+    "estimate": "Estimated total",
+    "estimateNote": "A manager confirms the final price.",
+    "incomplete": "The total excludes products priced on request.",
+    "formTitle": "Contact details",
+    "submit": "Send inquiry",
+    "empty": "Your inquiry list is empty",
+    "emptyText": "Add products from the catalog and send them together.",
+    "quantityOf": "Quantity: {{name}}",
+    "toCatalog": "Go to the catalog",
+    "formText": "We will contact you on this number. Nothing is paid on the website."
+  },
+  "request": {
+    "consultation": "Ask for a consultation",
+    "consultationMessage": "Please check whether this fits my vehicle: {{name}} ({{sku}}).",
+    "noVehicle": "No vehicle selected",
+    "noPayment": "Sending is free and does not oblige you to pay.",
+    "sentTitle": "Received, thank you",
+    "sentText": "We will contact you soon on the number you gave.",
+    "number": "Reference",
+    "consultationText": "Describe what you need. A specialist will check it and answer you.",
+    "noVehicleText": "Add it so that we can check the fit."
+  },
+  "services": {
+    "title": "Services",
+    "text": "Choose the work you need and book a time.",
+    "duration": "About {{minutes}} min",
+    "priceFrom": "From {{price}}",
+    "includes": "What is included"
+  },
+  "booking": {
+    "title": "Book a service",
+    "text": "Choose a service, a date and a free time.",
+    "service": "Service",
+    "chooseService": "Choose a service",
+    "date": "Date",
+    "time": "Time",
+    "chooseFirst": "Choose a service and a date to see free times.",
+    "noSlots": "No free times on this day. Try another date.",
+    "comment": "Comment",
+    "notConfirmed": "The visit is confirmed once a manager contacts you.",
+    "submit": "Request booking",
+    "sentText": "We are holding this time. A manager will contact you to confirm.",
+    "closed": "Online booking is currently off",
+    "chooseTime": "Choose a day and a time",
+    "contact": "Vehicle and contact details",
+    "changeService": "Another service",
+    "summary": "Your visit",
+    "duration": "Duration",
+    "price": "Price",
+    "vehicle": "Vehicle",
+    "part": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    },
+    "toHome": "To the home page",
+    "continue": "Continue the booking",
+    "byContact": "Write to us and we will agree on a time together."
+  },
+  "status": {
+    "new": "New",
+    "pending": "Pending",
+    "contacted": "Contacted",
+    "confirmed": "Confirmed",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "rejected": "Rejected",
+    "no_show": "No-show"
+  }
+}

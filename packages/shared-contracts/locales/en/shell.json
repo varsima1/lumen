@@ -1,0 +1,14 @@
+{
+  "nav": {
+    "home": "Home",
+    "homeLink": "Lumen Automotive, home page",
+    "menu": "Menu",
+    "main": "Main menu",
+    "skip": "Skip to main content",
+    "allIn": "All: {{name}}",
+    "allProducts": "All products",
+    "preferences": "Account, language and theme",
+    "statistics": "Statistics settings",
+    "otherServices": "Other services"
+  }
+}

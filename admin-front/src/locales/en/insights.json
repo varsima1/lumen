@@ -1,0 +1,43 @@
+{
+  "dashboard": {
+    "greeting": "Hello, {{name}}",
+    "newInquiries": "New inquiries",
+    "openInquiries": "Open inquiries",
+    "pendingBookings": "Bookings to confirm",
+    "published": "Published products",
+    "vehicles": "Engines in the database",
+    "missingTranslations": "Records missing a translation",
+    "recentInquiries": "Recent inquiries",
+    "upcoming": "Upcoming bookings",
+    "lowStock": "Low stock",
+    "activity": "Recent changes",
+    "all": "View all",
+    "nothing": "Nothing here yet.",
+    "today": "Workshop today, {{date}}",
+    "openCalendar": "Open calendar",
+    "drafts": "Unpublished products",
+    "waiting": "Received",
+    "failedSearches": "Searches without results",
+    "pieces": "{{count}} pcs",
+    "stockFine": "No product is below its limit.",
+    "allTranslated": "Every active language is translated.",
+    "trends": "Last 30 days"
+  },
+  "analytics": {
+    "text": "Daily counters. No personal data about visitors is stored.",
+    "period": "Period",
+    "days": "Last {{count}} days",
+    "max": "Daily maximum: {{count}}",
+    "table": "Data as a table",
+    "empty": "There is no data for this period.",
+    "views": "Product views",
+    "inquiries": "Inquiries",
+    "bookings": "Bookings",
+    "viewed": "Most viewed products",
+    "requested": "Most requested products",
+    "categories": "Popular categories",
+    "vehicles": "Selected vehicles",
+    "popularSearches": "Popular searches",
+    "emptySearches": "Searches without results"
+  }
+}

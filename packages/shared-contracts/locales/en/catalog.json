@@ -1,0 +1,67 @@
+{
+  "catalog": {
+    "title": "Catalog",
+    "all": "All products",
+    "open": "Browse the catalog",
+    "description": "Engine oils, technical fluids, filters and spare parts with filters and compatibility checks.",
+    "categoryDescription": "{{name}}: prices, specifications and confirmed compatibility.",
+    "found": "Found: {{count}}",
+    "emptyTitle": "No products found",
+    "emptyText": "There are no products here yet. Write to us and we will help.",
+    "emptyFilters": "No product matches the selected filters. Remove one of them.",
+    "layout": "Layout",
+    "grid": "Grid with pictures",
+    "list": "List",
+    "products": "Products",
+    "allIn": "All: {{name}}"
+  },
+  "sort": {
+    "label": "Sort by",
+    "relevance": "Recommended",
+    "popular": "Most viewed",
+    "newest": "Newest",
+    "price_asc": "Price: low to high",
+    "price_desc": "Price: high to low"
+  },
+  "filters": {
+    "title": "Filters",
+    "active": "Selected filters",
+    "categories": "Categories",
+    "brand": "Brand",
+    "price": "Price",
+    "availability": "Availability",
+    "package": "Package size",
+    "approval": "OEM standard",
+    "approvedOnly": "Officially approved only",
+    "discount": "On sale",
+    "featured": "Featured",
+    "compatibleOnly": "Confirmed compatible only",
+    "noVehicle": "Choose your vehicle to see what fits it.",
+    "from": "From",
+    "to": "To",
+    "clear": "Clear filters",
+    "remove": "Remove filter: {{name}}",
+    "show": "Show results ({{count}})",
+    "showAll": "Show all ({{count}})"
+  },
+  "availability": {
+    "in_stock": "In stock",
+    "low_stock": "Low stock",
+    "on_order": "Available to order",
+    "out_of_stock": "Out of stock"
+  },
+  "brands": {
+    "title": "Brands",
+    "description": "Manufacturers whose products you will find in the catalog.",
+    "brandDescription": "{{name}}: products, prices and compatibility.",
+    "products": "Products: {{count}}"
+  },
+  "offers": {
+    "title": "Special offers",
+    "text": "Current offers and discounted products.",
+    "discounted": "Discounted products",
+    "until": "Valid until {{date}}",
+    "view": "View offer",
+    "empty": "There are no active offers right now"
+  }
+}

@@ -22,3 +22,12 @@ afterEach(() => {
   localStorage.clear();
   vi.restoreAllMocks();
 });
+
+// Radix and cmdk observe element sizes; jsdom does not perform layout.
+class Observer {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+globalThis.ResizeObserver ??= Observer;
+globalThis.IntersectionObserver ??= Observer;

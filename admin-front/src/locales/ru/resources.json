@@ -1,0 +1,153 @@
+{
+  "resource": {
+    "products": "Товары",
+    "categories": "Категории",
+    "brands": "Бренды",
+    "compatibility": "Совместимость",
+    "vehicle-makes": "Марки",
+    "vehicle-models": "Модели",
+    "vehicle-generations": "Поколения",
+    "vehicle-engines": "Двигатели",
+    "vehicle-specifications": "Технические данные",
+    "services": "Услуги",
+    "bookings": "Записи",
+    "inquiries": "Заявки",
+    "customers": "Клиенты",
+    "posts": "Блог",
+    "faqs": "Частые вопросы",
+    "offers": "Акции",
+    "banners": "Баннеры",
+    "pages": "Страницы",
+    "menus": "Меню",
+    "locations": "Адреса",
+    "synonyms": "Синонимы поиска",
+    "redirects": "Перенаправления",
+    "staff": "Сотрудники",
+    "roles": "Роли",
+    "audit": "Журнал изменений"
+  },
+  "new": {
+    "products": "Новый товар",
+    "categories": "Новая категория",
+    "brands": "Новый бренд",
+    "compatibility": "Новая запись совместимости",
+    "vehicle-makes": "Новая марка",
+    "vehicle-models": "Новая модель",
+    "vehicle-generations": "Новое поколение",
+    "vehicle-engines": "Новый двигатель",
+    "vehicle-specifications": "Новая характеристика",
+    "services": "Новая услуга",
+    "posts": "Новая статья",
+    "faqs": "Новый вопрос",
+    "offers": "Новая акция",
+    "banners": "Новый баннер",
+    "pages": "Новая страница",
+    "locations": "Новый адрес",
+    "synonyms": "Новые синонимы",
+    "redirects": "Новое перенаправление",
+    "staff": "Новый сотрудник",
+    "roles": "Новая роль"
+  },
+  "table": {
+    "search": "Поиск",
+    "all": "Все",
+    "view": "Вид",
+    "current": "Текущие",
+    "archived": "Архив",
+    "total": "Всего: {{count}}",
+    "actions": "Действия",
+    "bulk": "Действия с выбранными",
+    "select": "Выбрать строку",
+    "selectAll": "Выбрать все строки",
+    "selected": "Выбрано: {{count}}",
+    "emptyTitle": "Записи не найдены",
+    "emptyText": "Измените поиск или фильтры.",
+    "searchIn": "Поиск: {{name}}",
+    "archiveEmpty": "Архив пуст",
+    "archiveEmptyText": "Записи хранятся здесь, пока вы их не восстановите или не удалите."
+  },
+  "publishStatus": {
+    "draft": "Черновик",
+    "published": "Опубликовано"
+  },
+  "requestType": {
+    "inquiry": "Запрос товаров",
+    "consultation": "Консультация",
+    "contact": "Сообщение"
+  },
+  "attributeType": {
+    "text": "Текст",
+    "number": "Число",
+    "boolean": "Да / нет",
+    "select": "Один из списка",
+    "multiselect": "Несколько из списка"
+  },
+  "placement": {
+    "home": "Главная",
+    "catalog": "Каталог",
+    "services": "Услуги"
+  },
+  "network": {
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "tiktok": "TikTok",
+    "linkedin": "LinkedIn",
+    "telegram": "Telegram",
+    "x": "X"
+  },
+  "language": {
+    "ka": "Грузинский",
+    "en": "Английский",
+    "ru": "Русский"
+  },
+  "menu": {
+    "header": "Верхнее меню",
+    "footer": "Нижнее меню",
+    "legal": "Юридические ссылки"
+  },
+  "usage": {
+    "products": "товары",
+    "categories": "категории",
+    "brands": "бренды",
+    "services": "услуги",
+    "posts": "статьи",
+    "offers": "акции",
+    "banners": "баннеры",
+    "pages": "страницы",
+    "settings": "настройки",
+    "compatibility": "совместимость",
+    "models": "модели",
+    "generations": "поколения",
+    "engines": "двигатели",
+    "specifications": "характеристики",
+    "bookings": "записи",
+    "staff": "сотрудники"
+  },
+  "auditAction": {
+    "create": "Создание",
+    "update": "Изменение",
+    "archive": "Архивирование",
+    "restore": "Восстановление",
+    "delete": "Удаление",
+    "import": "Импорт",
+    "login": "Вход"
+  },
+  "link": {
+    "productCompatibility": "Записи совместимости",
+    "engineSpecifications": "Характеристики двигателя",
+    "customer": "Аккаунт клиента"
+  },
+  "radius": {
+    "sharp": "Острые",
+    "soft": "Слегка скруглённые"
+  },
+  "headings": {
+    "display": "Акцентный, заглавные",
+    "text": "Как у текста"
+  },
+  "heroHeight": {
+    "standard": "Обычная",
+    "compact": "Компактная"
+  }
+}

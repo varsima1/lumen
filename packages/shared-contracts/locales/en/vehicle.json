@@ -1,0 +1,157 @@
+{
+  "compatibility": {
+    "verified": "Compatibility confirmed",
+    "needs_info": "More details needed",
+    "unverified": "Compatibility not confirmed",
+    "incompatible": "Not compatible",
+    "explain": {
+      "verified": "The record matches every recorded detail of the selected vehicle.",
+      "needs_info": "The fit depends on a detail that is not specified: engine, year, transmission or drivetrain.",
+      "unverified": "We have no source for this vehicle. That does not mean it will not fit, but it needs checking.",
+      "incompatible": "According to the source, the product does not fit this version."
+    },
+    "reason": {
+      "powertrain": "This category does not apply to the vehicle's powertrain."
+    },
+    "source": "Source",
+    "allEngines": "All engines"
+  },
+  "source": {
+    "oem_specification": "OEM specification",
+    "manufacturer_catalog": "Manufacturer catalog",
+    "licensed_database": "Licensed database",
+    "workshop_verified": "Checked in our workshop",
+    "sample": "Sample data"
+  },
+  "vehicle": {
+    "make": "Make",
+    "model": "Model",
+    "generation": "Generation",
+    "year": "Year",
+    "engine": "Engine",
+    "transmission": "Transmission",
+    "drivetrain": "Drivetrain",
+    "present": "present",
+    "unknown": "I don't know, skip",
+    "fuel": "Fuel",
+    "unknownShort": "Not known",
+    "litres": "{{value}} L",
+    "power": "{{kw}} kW ({{hp}} hp)"
+  },
+  "fuel": {
+    "petrol": "Petrol",
+    "diesel": "Diesel",
+    "lpg": "LPG",
+    "hybrid": "Hybrid",
+    "plugin_hybrid": "Plug-in hybrid",
+    "electric": "Electric"
+  },
+  "transmission": {
+    "manual": "Manual",
+    "automatic": "Automatic",
+    "dct": "Dual-clutch (DCT)",
+    "cvt": "CVT",
+    "single_speed": "Single-speed"
+  },
+  "drivetrain": {
+    "fwd": "Front-wheel drive",
+    "rwd": "Rear-wheel drive",
+    "awd": "All-wheel drive"
+  },
+  "specification": {
+    "oil_capacity": "Oil capacity",
+    "oil_viscosity": "Oil viscosity",
+    "oil_standard": "Oil standard",
+    "coolant": "Coolant",
+    "transmission_fluid": "Transmission fluid",
+    "brake_fluid": "Brake fluid",
+    "oem_part": "OEM part",
+    "service_interval": "Service interval",
+    "other": "Other"
+  },
+  "finder": {
+    "title": "Find by vehicle",
+    "text": "A product counts as confirmed only when there is a source for the version you chose.",
+    "submit": "Show compatible products",
+    "specifications": "Documented data",
+    "noneTitle": "We have no confirmed products for this vehicle yet",
+    "noneText": "We do not guess. A specialist will check the OEM data and contact you.",
+    "unconfirmed": "What we cannot confirm",
+    "unconfirmedText": "We have no source for your vehicle in these categories yet. That does not mean nothing fits: write to us and a specialist will check.",
+    "gone": "This vehicle is no longer in the catalog",
+    "intro": "Type the make, model and year, or choose step by step.",
+    "search": {
+      "label": "Find a vehicle",
+      "placeholder": "e.g. BMW X5 2020",
+      "results": "Vehicles found",
+      "none": "“{{q}}” is not in the catalog",
+      "noneText": "Check the spelling, or start from the list of makes.",
+      "failed": "The search is not available right now",
+      "stepByStep": "Step by step"
+    },
+    "question": {
+      "make": "Which make?",
+      "model": "Which model?",
+      "generation": "Which generation?",
+      "year": "Which year?",
+      "fuel": "What does it run on?",
+      "engine": "Which engine?",
+      "transmission": "Which transmission?",
+      "drivetrain": "Which wheels are driven?"
+    },
+    "chosen": "Chosen so far",
+    "ready": "The vehicle is complete",
+    "noOptions": "We have no records here yet.",
+    "keep": "Back to the selected vehicle",
+    "fact": {
+      "years": "Production",
+      "displacement": "Displacement",
+      "power": "Power"
+    },
+    "confirmed": "Products for your vehicle",
+    "specificationsText": "Every value has a source and the date it was checked.",
+    "goneText": "The record may have been replaced. Choose the vehicle again."
+  },
+  "vin": {
+    "open": "Use a VIN",
+    "label": "VIN",
+    "hint": "17 characters, printed in the registration document.",
+    "decode": "Decode",
+    "matched": "We filled in the vehicle. Check it and answer the remaining questions.",
+    "partial": "We filled in a part. Choose the rest yourself.",
+    "notInCatalog": "This make is not in our catalog yet.",
+    "checkDigit": "The check digit does not match. This is common for European VINs, but check for typing errors.",
+    "disclaimer": "Source: {{provider}}. Decoding a VIN does not confirm compatibility."
+  },
+  "garage": {
+    "title": "My garage",
+    "local": "Vehicles are kept on this device. Sign in to have them everywhere.",
+    "synced": "Your vehicles are synchronised with your account.",
+    "signIn": "Sign in",
+    "choose": "Choose your vehicle",
+    "change": "Change",
+    "another": "Another vehicle",
+    "useVehicle": "Use this vehicle",
+    "clear": "Clear selection",
+    "manage": "Manage garage",
+    "active": "Selected",
+    "save": "Save to garage",
+    "add": "Add a vehicle",
+    "nickname": "Your name for the vehicle",
+    "products": "Compatible products",
+    "remove": "Remove {{name}}",
+    "recent": "Recently selected",
+    "empty": "Your garage is empty",
+    "emptyText": "Add a vehicle and see compatibility right in the catalog.",
+    "yours": "Your vehicles",
+    "activeTitle": "Selected vehicle",
+    "chip": "Vehicle: {{name}}",
+    "rename": "Rename {{name}}",
+    "savedMessage": "{{name}} is in your garage",
+    "removedMessage": "{{name}} was removed from the garage",
+    "undo": "Undo",
+    "syncFailed": "The garage could not be saved to your account. The change is kept on this device.",
+    "select": "Select",
+    "others": "Other saved vehicles"
+  }
+}

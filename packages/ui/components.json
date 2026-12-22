@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "radix-vega",
+  "rsc": false,
+  "tsx": false,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@lumen/ui/components",
+    "ui": "@lumen/ui/components",
+    "utils": "@lumen/ui/lib/utils",
+    "lib": "@lumen/ui/lib",
+    "hooks": "@lumen/ui/hooks"
+  }
+}

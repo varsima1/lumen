@@ -1,0 +1,31 @@
+{
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signOutAll": "Sign out everywhere",
+    "register": "Create account",
+    "createAccount": "Create an account",
+    "haveAccount": "I already have an account",
+    "optional": "An account is optional. It keeps your garage and request history.",
+    "password": "Password",
+    "passwordHint": "At least 10 characters.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "savePassword": "Save password",
+    "changePassword": "Change password",
+    "passwordChanged": "Password changed",
+    "forgot": "Forgot your password?",
+    "forgotText": "Enter your e-mail and we will send a reset link.",
+    "sendReset": "Send link",
+    "resetSent": "If this account exists, a reset link has been sent.",
+    "resetDone": "Your password has been changed. You can sign in now."
+  },
+  "account": {
+    "title": "My account",
+    "profile": "Profile",
+    "bookings": "Bookings",
+    "inquiries": "Requests",
+    "noBookings": "You have no bookings yet.",
+    "noInquiries": "You have not sent any requests yet."
+  }
+}

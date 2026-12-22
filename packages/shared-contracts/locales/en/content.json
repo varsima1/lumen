@@ -1,0 +1,26 @@
+{
+  "blog": {
+    "title": "Guides and articles",
+    "text": "Practical information about looking after your car.",
+    "filter": "Article type",
+    "kind": {
+      "all": "All",
+      "article": "Article",
+      "guide": "Guide"
+    },
+    "empty": "There are no articles yet"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "text": "Answers about products, compatibility and service."
+  },
+  "contact": {
+    "title": "Contact",
+    "text": "Call, write or visit us.",
+    "write": "Write to us",
+    "hours": "Opening hours",
+    "closed": "Closed",
+    "openMap": "Open map",
+    "sampleNotice": "Sample contact details. An administrator needs to enter the real ones."
+  }
+}

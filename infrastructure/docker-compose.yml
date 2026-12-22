@@ -1,0 +1,35 @@
+# Separate restricted database credentials are supplied in each backend's .env.
+services:
+  public:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    restart: unless-stopped
+    env_file: ../server/.env
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      CLIENT_DIST: ../dist
+      UPLOAD_DIR: uploads
+    ports:
+      - '127.0.0.1:5000:5000'
+    volumes:
+      - uploads:/app/server/uploads
+  admin:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    restart: unless-stopped
+    command: ['node', 'admin-back/src/server.js']
+    env_file: ../admin-back/.env
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+      ADMIN_DIST: ../admin-front/dist
+      UPLOAD_DIR: ../server/uploads
+    ports:
+      - '127.0.0.1:5001:5001'
+    volumes:
+      - uploads:/app/server/uploads
+volumes:
+  uploads:
