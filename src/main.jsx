@@ -17,6 +17,10 @@ async function start() {
       import('./preview/public-content.json'),
     ]);
     setClientFetch(createPreviewTransport(content));
+    const { settings } = content.bootstraps.ka;
+    document.documentElement.style.setProperty('--brand', settings.colors.primary);
+    document.documentElement.style.setProperty('--brand-dark', settings.colors.primaryDark);
+    if (settings.design?.radius === 'soft') document.documentElement.style.setProperty('--radius', '0.5rem');
   }
   const [{ PublicApp }, { messagesQuery }, { languageFrom, routeFor }] = await Promise.all([
     import('./app/PublicApp.jsx'),

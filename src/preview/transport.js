@@ -94,7 +94,8 @@ export function createPreviewTransport(content) {
     if (route === '/posts') return { status: 200, body: pageOf(content.posts.filter((item) => !params.get('kind') || item.kind === params.get('kind')), params, 9) };
     if (route === '/products') return { status: 200, body: pageOf(productsFor(params), params) };
     if (route === '/products/facets') return ok(facetsFor(productsFor(params)));
-    if (route === '/products/by-ids') return ok(content.products.filter((item) => split(params.get('ids')).includes(item._id)));
+    if (route === '/products/by-ids') return ok(content.products.filter((item) => split(params.get('ids')).includes(item._id))
+      .map((item) => content.records[`/products/${item._id}`] ?? item));
     if (route === '/search/popular') return ok([]);
     if (route === '/search/suggestions') return ok({ ...related(params.get('q')), products: productsFor(params).slice(0, 5),
       vehicles: [], completions: [], popular: [], terms: split(params.get('q')) });

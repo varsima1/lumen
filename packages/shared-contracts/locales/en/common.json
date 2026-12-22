@@ -169,6 +169,7 @@
     "busy_try_again": "The system is busy. Try again.",
     "spam_detected": "The form could not be sent",
     "network_error": "No connection. Check your internet.",
-    "internal_error": "The action could not be completed. Try again."
+    "internal_error": "The action could not be completed. Try again.",
+    "preview_read_only": "This is a read-only website preview. Sign-in and submissions are unavailable."
   }
 }
