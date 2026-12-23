@@ -40,7 +40,7 @@ function BreadcrumbLink({ asChild, className, ...props }) {
     <Comp
       data-slot="breadcrumb-link"
       className={cn(
-        'inline-flex min-h-6 items-center transition-colors hover:text-foreground hover:underline hover:underline-offset-4',
+        'relative inline-flex min-h-6 items-center transition-colors after:absolute after:-inset-x-1 after:-inset-y-2.5 hover:text-foreground hover:underline hover:underline-offset-4',
         className,
       )}
       {...props}

@@ -14,6 +14,7 @@ import { ProductRail } from '../features/products/ProductRail.jsx';
 import { PurchasePanel } from '../features/products/PurchasePanel.jsx';
 import { useOrigin } from '../hooks/useOrigin.js';
 import { breadcrumbJsonLd, productJsonLd } from '../lib/structuredData.js';
+import { useReportedView } from '../services/events.js';
 import { productQuery } from '../services/queries.js';
 import NotFoundPage from './NotFoundPage.jsx';
 
@@ -34,6 +35,7 @@ export default function ProductPage() {
   const site = useSite();
   const { pick, linkTo, to } = site;
   const { data: product } = useSuspenseQuery(productQuery(slug));
+  useReportedView('product_view', product?._id);
   if (!product) return <NotFoundPage />;
 
   const { category, brand } = product;
@@ -58,13 +60,14 @@ export default function ProductPage() {
           breadcrumbJsonLd([...trail, { label: name, to: linkTo('products', product) }], origin),
         ]}
       />
-      <PageTrail title={name} trail={trail} className="py-5 lg:py-6" />
+      <PageTrail title={name} trail={trail} short className="py-3 lg:py-6" />
       <div className="grid gap-x-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] xl:gap-x-16">
         <ProductGallery
           key={product._id}
           product={product}
           sizes="(min-width: 1024px) 60vw, 100vw"
           priority
+          imageClassName="md:max-lg:object-contain"
           className="-mx-4 aspect-square sm:-mx-6 md:aspect-[6/5] lg:mr-0 lg:-ml-10 lg:aspect-square 3xl:-ml-[max(2.5rem,calc((100vw-104rem)/2+2.5rem))]"
         />
         <div className="min-w-0 pt-7 pb-12 lg:row-span-2 lg:pt-0">

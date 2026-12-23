@@ -1,8 +1,9 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ThemeSwitcher } from '@lumen/ui/components/ThemeSwitcher';
 import { CatalogMenu } from '../src/components/layout/CatalogMenu.jsx';
+import { Footer } from '../src/components/layout/Footer.jsx';
 import { SiteLanguageMenu } from '../src/components/layout/SiteLanguageMenu.jsx';
 import { Sections } from '../src/features/content/sections/Sections.jsx';
 import { groupedHours } from '../src/lib/openingHours.js';
@@ -91,5 +92,32 @@ describe('opening hours', () => {
       { from: 6, to: 6, range: '09:30–15:00' },
       { from: 0, to: 0, range: null },
     ]);
+  });
+});
+
+describe('footer', () => {
+  it('darkens the page end only while the footer is on screen', () => {
+    let report;
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback) {
+          report = (isIntersecting) => callback([{ isIntersecting }]);
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const root = document.documentElement;
+    const { unmount } = renderSite(<Footer />);
+    vi.unstubAllGlobals();
+    expect(root).not.toHaveAttribute('data-footer-visible');
+    report(true);
+    expect(root).toHaveAttribute('data-footer-visible');
+    report(false);
+    expect(root).not.toHaveAttribute('data-footer-visible');
+    report(true);
+    unmount();
+    expect(root).not.toHaveAttribute('data-footer-visible');
   });
 });

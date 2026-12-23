@@ -6,6 +6,7 @@
     "description": "Engine oils, technical fluids, filters and spare parts with filters and compatibility checks.",
     "categoryDescription": "{{name}}: prices, specifications and confirmed compatibility.",
     "found": "Found: {{count}}",
+    "foundShort": "{{count}} items",
     "emptyTitle": "No products found",
     "emptyText": "There are no products here yet. Write to us and we will help.",
     "emptyFilters": "No product matches the selected filters. Remove one of them.",

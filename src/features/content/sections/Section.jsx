@@ -4,7 +4,7 @@ import { useSite } from '../../../contexts/SiteContext.jsx';
 import { SectionButton } from './SectionButton.jsx';
 
 /** Vertical rhythm of the page. */
-export const SECTION_SPACE = 'py-16 lg:py-28';
+export const SECTION_SPACE = 'py-14 lg:py-24';
 
 /** Title, introduction and button of a managed section. */
 export function ManagedHeading({ data, ...props }) {

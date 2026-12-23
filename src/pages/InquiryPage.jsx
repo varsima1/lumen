@@ -11,6 +11,7 @@ import { Seo } from '../components/common/Seo.jsx';
 import { PageHeading } from '../components/layout/PageHeading.jsx';
 import { useSite } from '../contexts/SiteContext.jsx';
 import { inquiryStore } from '../features/products/stores.js';
+import { SuggestedProducts } from '../features/products/SuggestedProducts.jsx';
 import { useStoredProducts } from '../features/products/useStoredProducts.js';
 import { InquiryItem, unitPrice } from '../features/requests/InquiryItem.jsx';
 import { RequestForm } from '../features/requests/RequestForm.jsx';
@@ -68,14 +69,17 @@ function InquiryList() {
     );
   if (!items.length)
     return (
-      <EmptyState icon={ClipboardListIcon} title={t('inquiry.empty')} text={t('inquiry.emptyText')}>
-        <Button size="lg" to={to('/products')}>
-          {t('inquiry.toCatalog')}
-        </Button>
-        <Button size="lg" variant="outline" to={to('/finder')}>
-          {t('search.help.finder')}
-        </Button>
-      </EmptyState>
+      <>
+        <EmptyState icon={ClipboardListIcon} title={t('inquiry.empty')} text={t('inquiry.emptyText')}>
+          <Button size="lg" to={to('/products')}>
+            {t('inquiry.toCatalog')}
+          </Button>
+          <Button size="lg" variant="outline" to={to('/finder')}>
+            {t('search.help.finder')}
+          </Button>
+        </EmptyState>
+        <SuggestedProducts />
+      </>
     );
   if (isError) return <ErrorState onRetry={refetch} />;
   if (isPending) return <SkeletonList count={items.length} />;

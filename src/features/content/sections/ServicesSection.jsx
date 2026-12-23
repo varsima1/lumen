@@ -20,7 +20,7 @@ export function ServicesSection({ data }) {
     .slice(0, data.limit ?? 6);
   if (!shown.length) return null;
   return (
-    <section className="grid lg:grid-cols-[5fr_7fr]">
+    <section className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[5fr_7fr]">
       <div className="relative aspect-[4/3] overflow-hidden bg-night lg:aspect-auto">
         <Picture
           media={PHOTOS.workshop}

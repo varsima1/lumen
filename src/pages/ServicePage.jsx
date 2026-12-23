@@ -45,6 +45,8 @@ function OtherServices({ current, className }) {
   );
 }
 
+const COLUMNS = 'container-site grid gap-x-10 gap-y-14 py-14 lg:grid-cols-12 lg:py-24';
+
 export default function ServicePage() {
   const { t } = useTranslation();
   const { slug } = useParams();
@@ -81,28 +83,38 @@ export default function ServicePage() {
         )}
         {!settings.booking.enabled && <Facts service={service} />}
       </PageHero>
-      <div className="container-site grid gap-x-10 gap-y-14 py-14 lg:grid-cols-12 lg:py-24">
-        <div className="space-y-12 lg:col-span-6">
-          {description && <Markdown className="prose-site text-lg">{description}</Markdown>}
-          {service.includes.length > 0 && (
-            <section>
-              <h2 className="type-item mb-4 text-xl">{t('services.includes')}</h2>
-              <ul className="divide-y divide-border border-y border-border">
-                {service.includes.map((item, index) => (
-                  <li key={index} className="py-3.5 text-lg leading-snug">
-                    {pick(item)}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {!hasDetails && <OtherServices current={service._id} />}
+      {hasDetails ? (
+        <>
+          <div className={COLUMNS}>
+            <div className="space-y-12 lg:col-span-6">
+              {description && <Markdown className="prose-site text-lg">{description}</Markdown>}
+              {service.includes.length > 0 && (
+                <section>
+                  <h2 className="type-item mb-4 text-xl">{t('services.includes')}</h2>
+                  <ul className="divide-y divide-border border-y border-border">
+                    {service.includes.map((item, index) => (
+                      <li key={index} className="py-3.5 text-lg leading-snug">
+                        {pick(item)}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+            <div className="lg:col-span-5 lg:col-start-8">
+              <BookingPanel service={service} />
+            </div>
+          </div>
+          <OtherServices current={service._id} className="container-site pb-16 lg:pb-28" />
+        </>
+      ) : (
+        <div className={COLUMNS}>
+          <div className="lg:col-span-5">
+            <BookingPanel service={service} />
+          </div>
+          <OtherServices current={service._id} className="lg:col-span-6 lg:col-start-7" />
         </div>
-        <div className="lg:col-span-5 lg:col-start-8">
-          <BookingPanel service={service} />
-        </div>
-      </div>
-      {hasDetails && <OtherServices current={service._id} className="container-site pb-16 lg:pb-28" />}
+      )}
     </>
   );
 }

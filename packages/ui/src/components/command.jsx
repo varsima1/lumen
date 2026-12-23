@@ -1,4 +1,5 @@
-import { Command as CommandPrimitive } from 'cmdk';
+import { useEffect, useRef } from 'react';
+import { Command as CommandPrimitive, useCommandState } from 'cmdk';
 import { cn } from 'cn';
 
 import {
@@ -11,7 +12,24 @@ import {
 import { InputGroup, InputGroupAddon } from '@lumen/ui/components/input-group';
 import { SearchIcon, CheckIcon } from 'lucide-react';
 
-function Command({ className, ...props }) {
+/** cmdk names the active option before a changed list is rendered; this corrects it for screen readers. */
+function ActiveOption() {
+  const ref = useRef(null);
+  const value = useCommandState((state) => state.value);
+  useEffect(() => {
+    const root = ref.current.closest('[cmdk-root]');
+    const frame = requestAnimationFrame(() => {
+      const id = root.querySelector('[cmdk-item][aria-selected=true]')?.id;
+      for (const element of root.querySelectorAll('[cmdk-input], [cmdk-list]'))
+        if (id) element.setAttribute('aria-activedescendant', id);
+        else element.removeAttribute('aria-activedescendant');
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return <span ref={ref} hidden />;
+}
+
+function Command({ className, children, ...props }) {
   return (
     <CommandPrimitive
       data-slot="command"
@@ -20,7 +38,10 @@ function Command({ className, ...props }) {
         className,
       )}
       {...props}
-    />
+    >
+      {children}
+      <ActiveOption />
+    </CommandPrimitive>
   );
 }
 

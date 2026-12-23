@@ -41,11 +41,18 @@ export function CatalogToolbar({ total, sort = '', onSort, filterCount, onFilter
     ...sorts.map((value) => ({ value, label: t(`sort.${value}`) })),
   ];
   return (
-    <div className="sticky top-(--header-height) z-20 -mx-4 mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border bg-background px-4 py-2 sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:mb-8 lg:flex-nowrap lg:border-foreground/80 lg:px-0 lg:pt-0 lg:pb-3">
-      <p role="status" className="type-figure w-full max-lg:order-last max-lg:text-sm lg:w-auto lg:grow">
-        {total !== null && t('catalog.found', { count: total })}
+    <div className="sticky top-(--header-height) z-20 -mx-4 mb-4 flex items-center gap-x-3 border-b border-border bg-background px-4 py-2 sm:-mx-6 sm:gap-x-4 sm:px-6 lg:static lg:mx-0 lg:mb-6 lg:border-foreground/80 lg:px-0 lg:pt-0 lg:pb-3">
+      <p role="status" className="type-figure shrink-0 max-lg:order-1 max-lg:text-sm sm:grow">
+        {total !== null && (
+          <>
+            <span className="max-sm:sr-only">{t('catalog.found', { count: total })}</span>
+            <span className="sm:hidden" aria-hidden>
+              {t('catalog.foundShort', { count: total })}
+            </span>
+          </>
+        )}
       </p>
-      <Button variant="outline" className="px-3.5 lg:hidden" onClick={onFilters}>
+      <Button variant="outline" className="px-3 max-sm:gap-1.5 max-sm:text-sm lg:hidden" onClick={onFilters}>
         <SlidersHorizontalIcon aria-hidden />
         {t('filters.title')}
         {filterCount > 0 && ` (${filterCount})`}
@@ -57,9 +64,9 @@ export function CatalogToolbar({ total, sort = '', onSort, filterCount, onFilter
         value={sort}
         onChange={(value) => onSort(value)}
         clearable={false}
-        className="min-w-0 max-sm:grow max-sm:basis-44 sm:w-64"
+        className="order-2 min-w-0 max-sm:grow max-sm:basis-0 max-sm:text-sm max-sm:[&_[role=combobox]>span]:truncate sm:w-64"
       />
-      <div className="max-lg:ml-auto max-sm:hidden">
+      <div className="order-3 max-sm:hidden">
         <LayoutSwitch />
       </div>
     </div>

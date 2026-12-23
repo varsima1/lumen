@@ -7,6 +7,7 @@ import { TextField } from '../src/components/Field.jsx';
 import { ICONS } from '../src/components/Icon.jsx';
 import { IconButton } from '../src/components/IconButton.jsx';
 import { ImageGallery } from '../src/components/ImageGallery.jsx';
+import { LanguageMenu } from '../src/components/LanguageMenu.jsx';
 import { MESSAGES, renderUi } from './render.jsx';
 
 const keysOf = (value, path = '') =>
@@ -74,4 +75,10 @@ it('ImageGallery opens the enlarged view and moves through it with the keyboard'
   expect(dialog).toHaveTextContent('1/2');
   await userEvent.keyboard('{ArrowRight}');
   expect(dialog).toHaveTextContent('2/2');
+});
+
+it('names the language button with the code it shows', () => {
+  renderUi(<LanguageMenu variant="menu" onSelect={() => {}} />);
+  const button = screen.getByRole('button');
+  expect(button.getAttribute('aria-label')).toContain(button.textContent.trim());
 });

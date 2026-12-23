@@ -1,7 +1,6 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import { api } from '@lumen/shared-utils/api';
 import { useSite } from '../../contexts/SiteContext.jsx';
 import { CompactFinder, PageFinder } from './FinderLayouts.jsx';
 import { useVehicleSearch } from './FinderSearch.jsx';
@@ -9,13 +8,12 @@ import { selectVehicle, toVehicle } from './garage.js';
 import { HeroFinder } from './HeroFinder.jsx';
 import { useFinder } from './useFinder.js';
 
-/** Makes the vehicle active and reports it, then calls `onSelect` or opens the compatibility results. */
+/** Makes the vehicle active, then calls `onSelect` or opens the compatibility results. */
 function useVehicleSubmit(onSelect) {
   const { to } = useSite();
   const navigate = useNavigate();
   return (vehicle) => {
     selectVehicle(vehicle);
-    api.post('/events', { metric: 'vehicle_selected', subject: vehicle.generation }).catch(() => {});
     if (onSelect) onSelect(vehicle);
     else navigate(to('/finder'));
   };

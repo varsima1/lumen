@@ -7,12 +7,12 @@ export function CatalogHead({ title, text, trail, media, category, children }) {
   return (
     <>
       {media ? (
-        <PageHero title={title} text={text} trail={trail} media={media} className="lg:min-h-[24rem]">
+        <PageHero title={title} trail={trail} media={media} compact>
           {children}
         </PageHero>
       ) : (
         <div className="container-site">
-          <PageHeading title={title} text={text} trail={trail} className="pb-6 lg:pb-9">
+          <PageHeading title={title} text={text} trail={trail} compact>
             {children}
           </PageHeading>
         </div>

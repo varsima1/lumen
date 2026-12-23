@@ -65,6 +65,7 @@ export const PUBLIC_ROUTES = [
   page('faq', 'FaqPage'),
   page('about', 'AboutPage'),
   page('contact', 'ContactPage'),
+  page('credits', 'CreditsPage'),
   page('privacy', 'PrivacyPage'),
   page('terms', 'TermsPage'),
   page('pages/:slug', 'ManagedPage'),

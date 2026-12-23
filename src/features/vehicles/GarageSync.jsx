@@ -28,7 +28,7 @@ export function GarageSync() {
   const { user } = useSession();
   const garage = garageStore.use();
   const synced = useRef(null);
-  const customerId = user?.kind === 'customer' ? user.id : null;
+  const customerId = user?.id ?? null;
 
   useEffect(() => {
     if (!customerId) return;

@@ -13,7 +13,7 @@ import { useSite } from '../../contexts/SiteContext.jsx';
 import { CompatibilityStatus } from './CompatibilityStatus.jsx';
 import {
   Availability,
-  NOTCH,
+  ON_PICTURE,
   Price,
   ProductImage,
   ProductName,
@@ -75,7 +75,7 @@ function PictureCard({ product, compatibility, priority, layout }) {
     <article className="group relative flex h-full min-w-0 flex-col" {...usePrefetchProduct(product)}>
       <SharedLayoutCard
         layoutId={originId}
-        className="relative aspect-4/5 overflow-hidden rounded-md bg-stage"
+        className="relative aspect-square overflow-hidden rounded-md bg-stage"
       >
         <CardPicture product={product} sizes={SIZES[layout]} priority={priority} />
       </SharedLayoutCard>
@@ -114,15 +114,18 @@ function PictureCard({ product, compatibility, priority, layout }) {
       </div>
 
       {/* Laid over the picture, but outside it: the picture is clipped and moves into the quick view. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 aspect-4/5 overflow-hidden">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 aspect-square overflow-hidden">
         <div className="pointer-events-auto absolute top-0 right-0 flex flex-col">
-          <FavoriteButton product={product} className={cn(NOTCH, ON_HOVER)} />
-          <CompareButton product={product} className={cn(NOTCH, ON_HOVER, 'max-sm:hidden')} />
+          <FavoriteButton product={product} className={cn(ON_PICTURE, ON_HOVER)} />
+          <CompareButton product={product} className={cn(ON_PICTURE, ON_HOVER, 'max-sm:hidden')} />
         </div>
         <IconButton
           label={t('product.quickView')}
           onClick={preview}
-          className={cn(NOTCH, 'pointer-events-auto absolute right-0 bottom-0 [@media(hover:hover)]:hidden')}
+          className={cn(
+            ON_PICTURE,
+            'pointer-events-auto absolute right-0 bottom-0 [@media(hover:hover)]:hidden',
+          )}
         >
           <ScanSearchIcon strokeWidth={1.75} aria-hidden />
         </IconButton>
@@ -148,7 +151,7 @@ const BAR_BUTTON =
   'min-h-12 rounded-none bg-night px-2 text-sm text-white hover:bg-night-raised focus-visible:-outline-offset-4 focus-visible:outline-white';
 
 /**
- * A product in a list. `layout`: `grid` (tall picture card), `rail` (the same, shorter text, for
+ * A product in a list. `layout`: `grid` (picture card), `rail` (the same, shorter text, for
  * `ProductRail`), `list` (dense technical row). `compatibility` is the verdict for the active vehicle.
  */
 export const ProductCard = memo(function ProductCard({ layout = 'grid', priority = false, ...props }) {

@@ -5,7 +5,8 @@
 import { Link } from 'react-router';
 import { useSite } from '../../contexts/SiteContext.jsx';
 
-const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)\s]+\))/g;
+/** Labels and addresses exclude `[`, so that an unfinished link is never searched twice. */
+const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^[\]]+\]\([^)\s[]+\))/g;
 const SAFE_LINK = /^(https?:\/\/|\/(?!\/)|#|mailto:|tel:)/i;
 
 function Inline({ text }) {

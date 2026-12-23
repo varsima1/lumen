@@ -14,9 +14,9 @@ export function ServiceLedger({ services, as: Heading = 'h3', className }) {
         <li key={service._id} className="border-t border-border">
           <Link
             to={linkTo('services', service)}
-            className="group grid min-h-16 grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-0.5 py-4 sm:grid-cols-[1fr_9rem_8rem]"
+            className="group grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5 py-4 sm:grid-cols-[1fr_9rem_8rem]"
           >
-            <Heading className="type-item text-lg transition-colors group-hover:text-brand-ink lg:text-xl">
+            <Heading className="type-item text-lg break-words transition-colors group-hover:text-brand-ink lg:text-xl">
               {pick(service.name)}
             </Heading>
             <span className="text-sm whitespace-nowrap text-muted-foreground sm:text-base">

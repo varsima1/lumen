@@ -10,6 +10,11 @@
 }
 
 @layer components {
+  /* The page itself keeps its colour from the layout; this only shows beyond the end of the page. */
+  :root[data-footer-visible] body {
+    background-color: var(--color-night);
+  }
+
   /* Graphite in both themes. Used together with `.dark`, which sets the light-on-dark tokens. */
   .night-surface {
     --card-foreground: var(--foreground);
@@ -87,6 +92,17 @@
         linear-gradient(to right, rgb(15 17 19 / 0.72), transparent 56%),
         linear-gradient(to bottom, rgb(15 17 19 / 0.55), transparent 9rem);
     }
+  }
+
+  /* The same for a low band, where the photograph lies behind the whole text. */
+  .band-shade {
+    background:
+      linear-gradient(to right, rgb(15 17 19 / 0.86), rgb(15 17 19 / 0.4) 60%, rgb(15 17 19 / 0.25)),
+      linear-gradient(to bottom, rgb(15 17 19 / 0.5), transparent 70%);
+  }
+  /* Title of a low band above a list of products. */
+  .type-band {
+    font-size: clamp(1.625rem, 2.9vw, 2.75rem);
   }
 
   /* The hero title also yields to low screens, so the finder below it stays on the first screen. */

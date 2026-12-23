@@ -70,7 +70,7 @@ export function CategoriesSection({ data }) {
   const roots = [...rootsOf(categories)].sort(byFeatured).slice(0, data.limit ?? 8);
   if (!roots.length) return null;
   return (
-    <section className={cn('container-site relative', SECTION_SPACE, 'lg:pt-16')}>
+    <section className={cn('container-site relative', SECTION_SPACE, 'pb-6 lg:pt-16 lg:pb-10')}>
       <ManagedHeading data={data} className="lg:mb-10 lg:w-[62%]" />
       <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:block lg:w-[62%] lg:overflow-visible lg:border-b lg:border-border lg:px-0">
         {roots.map((category, index) => (

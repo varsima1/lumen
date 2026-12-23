@@ -2,6 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Markdown } from '../src/features/content/Markdown.jsx';
+import { faqJsonLd } from '../src/lib/structuredData.js';
 import { RequestForm } from '../src/features/requests/RequestForm.jsx';
 import { renderSite } from './render.jsx';
 
@@ -18,6 +19,24 @@ describe('Markdown', () => {
     expect(container.querySelector('img')).toBeNull();
     expect(screen.getAllByRole('link')).toHaveLength(1);
     expect(screen.getByRole('link', { name: 'good' })).toHaveAttribute('href', '/en/services');
+  });
+
+  it('formats emphasis and links with ordinary addresses', () => {
+    const { container } = renderSite(
+      <Markdown>{'**bold** and *soft*, [1] [the *site*](https://a.test/b?c=1&d=2#e)'}</Markdown>,
+    );
+    expect(container.querySelector('strong')).toHaveTextContent('bold');
+    expect(container.querySelector('em')).toHaveTextContent('soft');
+    expect(screen.getByRole('link')).toHaveAttribute('href', 'https://a.test/b?c=1&d=2#e');
+  });
+
+  it.each(['[', '[a](', '*', '**', '[a]', '](', '# '])('stays fast with 60000 characters of %s', (piece) => {
+    const text = piece.repeat(60_000 / piece.length);
+    const faqs = [{ question: 'q', answer: text }];
+    const started = performance.now();
+    renderSite(<Markdown>{text}</Markdown>);
+    faqJsonLd(faqs, { pick: (value) => value }, 'https://a.test');
+    expect(performance.now() - started).toBeLessThan(400);
   });
 });
 

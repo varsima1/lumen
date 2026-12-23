@@ -16,6 +16,7 @@ import { useMediaQuery } from '@lumen/ui/hooks/useMediaQuery';
 import { DialogBackdrop } from '@lumen/ui/motion/AnimatedDialog';
 import { useMotionReady } from '@lumen/ui/motion/MotionProvider';
 import { useSite } from '../../contexts/SiteContext.jsx';
+import { useReportedView } from '../../services/events.js';
 import { productQuery } from '../../services/queries.js';
 import { ProductGallery } from './ProductGallery.jsx';
 import { QuickViewDetails } from './QuickViewDetails.jsx';
@@ -111,6 +112,7 @@ export function QuickViewDialog({ slug, card, originId, onClose }) {
     ...productQuery(slug ?? ''),
     enabled: Boolean(slug),
   });
+  useReportedView('product_view', slug && data?._id);
   const product = data ?? card;
   const failure = isError ? (
     <ErrorState onRetry={refetch} />
@@ -129,7 +131,8 @@ export function QuickViewDialog({ slug, card, originId, onClose }) {
       layoutId={(wide && originId) || undefined}
       sizes="(min-width: 768px) 41rem, 100vw"
       priority
-      className={wide ? 'h-full rounded-l-md' : 'aspect-[6/5] w-full shrink-0'}
+      imageClassName={wide ? 'max-lg:object-contain' : undefined}
+      className={wide ? 'h-full rounded-l-md' : 'aspect-square w-full shrink-0'}
     />
   );
   const details = (picture) =>

@@ -2,7 +2,8 @@
   "search": {
     "label": "Search the site",
     "open": "Open search",
-    "placeholder": "Product, OEM number or vehicle",
+    "placeholderShort": "Product or code",
+    "placeholder": "Product, code or vehicle",
     "submit": "Search",
     "clear": "Clear text",
     "suggestions": "Suggestions",

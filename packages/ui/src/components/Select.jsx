@@ -132,7 +132,7 @@ function Chosen({ value, onRemove, disabled }) {
             onClick={() => onRemove(option)}
             disabled={disabled}
             aria-label={t('select.remove', { name: option.label })}
-            className="grid min-h-9 w-9 shrink-0 pointer-coarse:min-h-11 pointer-coarse:w-11 place-items-center self-stretch rounded-md hover:bg-foreground/10"
+            className="grid min-h-11 w-11 shrink-0 place-items-center self-stretch rounded-md hover:bg-foreground/10"
           >
             <XIcon className="size-4" aria-hidden />
           </button>

@@ -16,6 +16,23 @@ const counts = (items, values) => {
   return [...result].map(([_id, count]) => ({ _id, count }));
 };
 
+/** Plain word match over the vehicles of the snapshot, in the shape of the API's vehicle search. */
+function findVehicles({ makes, models, generations, engines }, params) {
+  const words = (params.get('q') ?? '').toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const year = Number(words.find((word) => /^(19|20)\d\d$/.test(word))) || null;
+  const names = words.filter((word) => word !== String(year));
+  const byId = (list, value) => list.find((item) => idOf(item) === idOf(value));
+  const within = ({ yearFrom, yearTo }) => !year || ((!yearFrom || yearFrom <= year) && (!yearTo || yearTo >= year));
+  return engines.map((engine) => {
+    const generation = byId(generations, engine.generation);
+    const model = byId(models, generation?.model);
+    return { make: byId(makes, model?.make), model, generation, engine, year };
+  }).filter(({ make, model, generation, engine }) => make && within(generation) && within(engine)
+    && names.every((word) => `${make.name} ${model.name} ${generation.name} ${generation.code} ${engine.name}`
+      .toLocaleLowerCase().includes(word)))
+    .slice(0, Number(params.get('limit')) || 10);
+}
+
 export function createPreviewTransport(content) {
   const bootstrap = content.bootstraps.ka;
   const categories = bootstrap.categories;
@@ -101,6 +118,9 @@ export function createPreviewTransport(content) {
       vehicles: [], completions: [], popular: [], terms: split(params.get('q')) });
     if (route === '/search') return { status: 200, body: { ...pageOf(productsFor(params), params, 24),
       terms: params.get('q')?.split(/\s+/) ?? [], related: { ...related(params.get('q')), vehicles: [] }, popular: [] } };
+    if (route === '/vehicles/search') return ok(findVehicles(content.vehicles, params));
+    // Fit is evaluated by the API; the snapshot does not claim any.
+    if (route === '/compatibility') return { status: 403, body: { error: { code: 'preview_read_only' } } };
     if (route.startsWith('/vehicles/')) {
       let items = content.vehicles[route.split('/').at(-1)] ?? [];
       for (const key of ['make', 'model', 'generation']) if (params.get(key)) items = items.filter((item) => idOf(item[key]) === params.get(key));

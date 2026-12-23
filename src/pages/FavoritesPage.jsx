@@ -10,6 +10,7 @@ import { PageHeading } from '../components/layout/PageHeading.jsx';
 import { useSite } from '../contexts/SiteContext.jsx';
 import { ProductGrid } from '../features/products/ProductGrid.jsx';
 import { favoritesStore } from '../features/products/stores.js';
+import { SuggestedProducts } from '../features/products/SuggestedProducts.jsx';
 import { useStoredProducts } from '../features/products/useStoredProducts.js';
 
 function FavoriteProducts() {
@@ -21,9 +22,12 @@ function FavoriteProducts() {
   );
   if (!ids.length)
     return (
-      <EmptyState icon={HeartIcon} title={t('favorites.empty')} text={t('favorites.emptyText')}>
-        <Button to={to('/products')}>{t('catalog.open')}</Button>
-      </EmptyState>
+      <>
+        <EmptyState icon={HeartIcon} title={t('favorites.empty')} text={t('favorites.emptyText')}>
+          <Button to={to('/products')}>{t('catalog.open')}</Button>
+        </EmptyState>
+        <SuggestedProducts />
+      </>
     );
   if (isError) return <ErrorState onRetry={refetch} />;
   if (isPending) return <SkeletonGrid count={ids.length} />;

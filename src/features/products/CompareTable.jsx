@@ -7,7 +7,7 @@ import { IconButton } from '@lumen/ui/components/IconButton';
 import { useOverflow } from '@lumen/ui/hooks/useOverflow';
 import { cn } from '@lumen/ui/lib/utils';
 import { useSite } from '../../contexts/SiteContext.jsx';
-import { NOTCH, ProductImage, ProductName } from './ProductParts.jsx';
+import { ON_PICTURE, ProductImage, ProductName } from './ProductParts.jsx';
 import { toggleCompare } from './stores.js';
 import { useQuickAdd } from './useProductActions.jsx';
 
@@ -22,19 +22,19 @@ function ProductHead({ product }) {
   const { quickAdd, busy } = useQuickAdd(product, useId());
   return (
     <>
-      <div className="relative aspect-4/5 overflow-hidden rounded-md bg-stage lg:aspect-square">
+      <div className="relative aspect-square overflow-hidden rounded-md bg-stage">
         <ProductImage product={product} sizes="(min-width: 1024px) 20vw, 50vw" />
         <IconButton
           label={t('product.uncompare')}
           onClick={() => toggleCompare(product._id)}
-          className={cn(NOTCH, 'absolute top-0 right-0')}
+          className={cn(ON_PICTURE, 'absolute top-0 right-0')}
         >
           <XIcon aria-hidden />
         </IconButton>
       </div>
       <Link
         to={linkTo('products', product)}
-        className="type-item mt-3 mb-3 block decoration-brand-ink decoration-2 underline-offset-4 hover:underline"
+        className="type-item mt-3 mb-3 block pointer-coarse:min-h-11 decoration-brand-ink decoration-2 underline-offset-4 hover:underline"
       >
         <ProductName product={product} />
       </Link>

@@ -32,10 +32,12 @@ function Thumbnails({ images, index, onSelect }) {
 }
 
 /**
- * Pictures of one product on a stage whose edge follows the slant of the logo. Swipe, arrow keys or
+ * Pictures of one product on a stage whose lower corner is cut along the slant of the logo; the cut starts
+ * half-way down, so it never reaches a product that stands in the middle. Swipe, arrow keys or
  * thumbnails change the picture, a click enlarges it. `layoutId` connects the stage with a product card.
+ * On a stage that is not square, `imageClassName` can show the pictures whole.
  */
-export function ProductGallery({ product, layoutId, sizes, priority = false, className }) {
+export function ProductGallery({ product, layoutId, sizes, priority = false, className, imageClassName }) {
   const { t } = useTranslation();
   const { pick } = useSite();
   const track = useRef(null);
@@ -63,7 +65,7 @@ export function ProductGallery({ product, layoutId, sizes, priority = false, cla
     setIndex(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth));
 
   const stage = cn(
-    'relative overflow-hidden bg-stage [clip-path:polygon(0_0,100%_0,calc(100%-var(--cut,25%))_100%,0_100%)] text-[#121417]',
+    'relative overflow-hidden bg-stage [clip-path:polygon(0_0,100%_0,100%_50%,87.5%_100%,0_100%)] text-[#121417]',
     className,
   );
   if (!images.length)
@@ -100,7 +102,7 @@ export function ProductGallery({ product, layoutId, sizes, priority = false, cla
                 alt={altOf(image)}
                 sizes={sizes}
                 priority={priority && position === 0}
-                className={pictureFit(image)}
+                className={cn(pictureFit(image), imageClassName)}
               />
             </button>
           </li>

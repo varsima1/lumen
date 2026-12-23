@@ -1,15 +1,14 @@
-import { useEffect } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import { slugOf } from '@lumen/shared-contracts/languages';
-import { api } from '@lumen/shared-utils/api';
 import { Seo } from '../components/common/Seo.jsx';
 import { useSite } from '../contexts/SiteContext.jsx';
 import { CatalogHead } from '../features/catalog/CatalogHead.jsx';
 import { CatalogView } from '../features/catalog/CatalogView.jsx';
 import { useOrigin } from '../hooks/useOrigin.js';
 import { breadcrumbJsonLd } from '../lib/structuredData.js';
+import { useReportedView } from '../services/events.js';
 import { categoryQuery } from '../services/queries.js';
 import NotFoundPage from './NotFoundPage.jsx';
 
@@ -24,9 +23,7 @@ export default function CategoryPage() {
   const { pick, linkTo, to, categories } = useSite();
   const { data: category } = useSuspenseQuery(categoryQuery(slug));
   const id = category?._id;
-  useEffect(() => {
-    if (id) api.post('/events', { metric: 'category_view', subject: id }).catch(() => {});
-  }, [id]);
+  useReportedView('category_view', id);
   if (!category) return <NotFoundPage />;
 
   const name = pick(category.name);
@@ -58,7 +55,7 @@ export default function CategoryPage() {
         media={pictureOf(category, ancestors)}
         category={category}
       />
-      <div className="container-site pt-8 pb-20 lg:pt-12 lg:pb-28">
+      <div className="container-site pb-20 lg:pt-6 lg:pb-28">
         <CatalogView key={id} scope={{ category: slugOf(category, 'en') }} />
       </div>
     </>

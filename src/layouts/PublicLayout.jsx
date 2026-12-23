@@ -53,7 +53,7 @@ export function PublicLayout() {
         </a>
         <NavigationProgress />
         {/* On <html> only after hydration, so the first paint takes the title style from here. */}
-        <div data-headings={settings.design?.headings}>
+        <div data-headings={settings.design?.headings} className="bg-background">
           <Header />
           <main id="main" ref={mainRef} tabIndex={-1} className="min-h-[70svh] outline-none">
             <ErrorBoundary

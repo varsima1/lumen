@@ -2,7 +2,8 @@
   "search": {
     "label": "Поиск по сайту",
     "open": "Открыть поиск",
-    "placeholder": "Товар, OEM-номер или автомобиль",
+    "placeholderShort": "Товар или код",
+    "placeholder": "Товар, код или авто",
     "submit": "Найти",
     "clear": "Очистить текст",
     "suggestions": "Подсказки",

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { SampleBadge } from '@lumen/ui/components/Badge';
@@ -86,11 +87,31 @@ function Contacts() {
   );
 }
 
+/**
+ * Safari on iPhone shows the page background below the end of the page, behind its floating toolbar.
+ * While the footer is on screen that background takes the footer's colour instead of a pale strip.
+ */
+function useDarkPageEnd(ref) {
+  useEffect(() => {
+    const root = document.documentElement;
+    const observer = new IntersectionObserver(([entry]) =>
+      root.toggleAttribute('data-footer-visible', entry.isIntersecting),
+    );
+    observer.observe(ref.current);
+    return () => {
+      observer.disconnect();
+      root.removeAttribute('data-footer-visible');
+    };
+  }, [ref]);
+}
+
 export function Footer() {
   const { t } = useTranslation();
+  const ref = useRef(null);
+  useDarkPageEnd(ref);
   const { settings, menus, pick, to } = useSite();
   return (
-    <footer className="dark night-surface border-t border-night-line">
+    <footer ref={ref} className="dark night-surface border-t border-night-line">
       <div className="container-site grid gap-x-10 gap-y-14 pt-16 pb-14 lg:grid-cols-12 lg:pt-28 lg:pb-24">
         <Contacts />
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-7">
@@ -127,6 +148,11 @@ export function Footer() {
                 </SmartLink>
               </li>
             ))}
+            <li>
+              <Link to={to('/credits')} className={LINK}>
+                {t('credits.title')}
+              </Link>
+            </li>
             {settings.seo.analyticsId && (
               <li>
                 <button type="button" onClick={() => consentStore.set(null)} className={LINK}>

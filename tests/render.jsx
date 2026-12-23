@@ -28,6 +28,7 @@ export const bootstrap = {
     defaultLanguage: 'ka',
     showPrices: true,
     contact: {},
+    social: [],
     vin: { enabled: true },
     booking: { enabled: true, hours: [], maxDaysAhead: 60 },
     seo: { titleSuffix: 'Lumen Automotive', allowIndexing: true },

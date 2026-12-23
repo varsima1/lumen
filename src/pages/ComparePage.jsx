@@ -13,6 +13,7 @@ import { useSite } from '../contexts/SiteContext.jsx';
 import { CompareTable } from '../features/products/CompareTable.jsx';
 import { compareStore } from '../features/products/stores.js';
 import { useComparison } from '../features/products/useComparison.jsx';
+import { SuggestedProducts } from '../features/products/SuggestedProducts.jsx';
 import { useStoredProducts } from '../features/products/useStoredProducts.js';
 
 function Comparison() {
@@ -27,9 +28,12 @@ function Comparison() {
 
   if (!ids.length)
     return (
-      <EmptyState icon={ScaleIcon} title={t('compare.empty')} text={t('compare.emptyText')}>
-        <Button to={to('/products')}>{t('catalog.open')}</Button>
-      </EmptyState>
+      <>
+        <EmptyState icon={ScaleIcon} title={t('compare.empty')} text={t('compare.emptyText')}>
+          <Button to={to('/products')}>{t('catalog.open')}</Button>
+        </EmptyState>
+        <SuggestedProducts />
+      </>
     );
   if (isError) return <ErrorState onRetry={refetch} />;
   if (isPending || !products.length) return <SkeletonGrid count={ids.length} />;

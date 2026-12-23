@@ -55,7 +55,7 @@ function Category({ category, products }) {
       <h3 className="self-start text-xl leading-tight font-semibold lg:sticky lg:top-[calc(var(--header-height)+1rem)] lg:col-span-3 lg:py-6">
         <Link
           to={linkTo('categories', category)}
-          className="flex items-start gap-3 decoration-brand-ink decoration-2 underline-offset-4 hover:underline"
+          className="-my-2.5 flex min-h-11 items-start gap-3 py-2.5 decoration-brand-ink decoration-2 underline-offset-4 hover:underline"
         >
           <Icon name={category.icon} className="size-6 shrink-0 text-muted-foreground" />
           {pick(category.name)}
@@ -129,6 +129,8 @@ export function FinderResults({ result, onReset }) {
   const empty = found.length ? groups.filter(({ products }) => !products.length) : [];
   const consult = () => setConsulting(true);
 
+  if (error?.code === 'preview_read_only')
+    return <EmptyState icon={CarFrontIcon} title={t('finder.previewTitle')} text={t('finder.previewText')} />;
   if (isError)
     return error.status === 404 ? (
       <EmptyState icon={CarFrontIcon} title={t('finder.gone')} text={t('finder.goneText')}>

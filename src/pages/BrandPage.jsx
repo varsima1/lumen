@@ -35,13 +35,18 @@ export default function BrandPage() {
           breadcrumbJsonLd([...trail, { label: brand.name, to: to(`/brands/${brand.slug}`) }], origin),
         ]}
       />
-      <PageHeading title={brand.name} text={brand.country} trail={trail} className="lg:pb-9">
+      <PageHeading title={brand.name} trail={trail} compact className="pb-4 lg:pb-6">
         {brand.logo && (
           <Picture media={brand.logo} alt="" sizes="12rem" className="max-h-16 w-auto object-contain" />
         )}
-        {brand.isSample && <SampleBadge />}
+        {(brand.country || brand.isSample) && (
+          <p className="flex flex-wrap items-center gap-x-4 text-sm text-muted-foreground lg:justify-self-end">
+            {brand.country}
+            {brand.isSample && <SampleBadge />}
+          </p>
+        )}
       </PageHeading>
-      {description && <Markdown className="prose-site mb-12">{description}</Markdown>}
+      {description && <Markdown className="prose-site mb-6 max-sm:hidden lg:mb-8">{description}</Markdown>}
       <CatalogView key={brand._id} scope={{ brand: brand.slug }} />
     </div>
   );

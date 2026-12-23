@@ -12,13 +12,19 @@ const GAP = 8;
 const HEADER = 88;
 const COMFORTABLE = 460;
 
-/** The panel opens where there is room: below the line, or above it when the line sits low on the screen. */
+/**
+ * The panel opens where there is room: below the line, or above it when the line sits low on the screen.
+ * Above, it covers the title of the photograph completely instead of cutting through it.
+ */
 function placePanel(node) {
   const { top, bottom } = node.getBoundingClientRect();
   const below = window.innerHeight - bottom - 2 * GAP;
   const above = top - HEADER - GAP;
   const up = below < COMFORTABLE && above > below;
-  return { up, maxHeight: Math.max(up ? above : below, 280) };
+  const maxHeight = Math.max(up ? above : below, 280);
+  const title = node.closest('section')?.querySelector('h1, h2')?.getBoundingClientRect().top;
+  const minHeight = up && title < top ? Math.min(top - title + GAP, maxHeight) : undefined;
+  return { up, size: { minHeight, maxHeight } };
 }
 
 function DesktopLine({ parts }) {
@@ -62,7 +68,8 @@ function DesktopLine({ parts }) {
         inputRef={inputRef}
         onClick={show}
         onInput={show}
-        className="min-h-17 border-transparent bg-background pr-2 shadow-float"
+        placeholder={t('finder.search.yourCar')}
+        className="min-h-17 border-transparent bg-background pr-2"
       >
         <Button
           variant="secondary"
@@ -78,9 +85,11 @@ function DesktopLine({ parts }) {
         <div
           role="region"
           aria-label={t('finder.title')}
-          style={{ maxHeight: place.maxHeight }}
+          // Takes the focus of a press on its content. It would go to the page and close the panel otherwise.
+          tabIndex={-1}
+          style={place.size}
           className={cn(
-            'absolute inset-x-0 z-30 animate-in overflow-y-auto overscroll-contain rounded-md bg-background p-7 shadow-float duration-200 fade-in-0',
+            'absolute inset-x-0 z-30 animate-in overflow-y-auto overscroll-contain rounded-md bg-background p-7 shadow-float outline-none duration-200 fade-in-0',
             place.up
               ? 'bottom-[calc(100%+0.5rem)] slide-in-from-bottom-3'
               : 'top-[calc(100%+0.5rem)] slide-in-from-top-3',
@@ -104,7 +113,7 @@ function PhoneLine({ parts }) {
           parts.prepare();
           setOpen(true);
         }}
-        className="flex min-h-15 w-full items-center gap-3 rounded-md bg-background px-4 text-left text-foreground shadow-float"
+        className="flex min-h-15 w-full items-center gap-3 rounded-md bg-background px-4 text-left text-foreground"
       >
         <SearchIcon className="size-5 shrink-0 text-muted-foreground" strokeWidth={1.75} aria-hidden />
         <span className="min-w-0">

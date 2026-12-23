@@ -52,6 +52,7 @@
     "findVehicle": "Find your vehicle in the list",
     "vehicleNotListed": "This vehicle is not on the list. We have no source for it yet, so ask for a consultation.",
     "listExplain": "The list is a request, not an order. A manager confirms price and stock, and nothing is paid on the website.",
+    "suggested": "From the catalogue",
     "rail": "More products"
   },
   "document": {

@@ -83,6 +83,7 @@
     "search": {
       "label": "Find a vehicle",
       "placeholder": "e.g. BMW X5 2020",
+      "yourCar": "Your car, e.g. BMW X5 2020",
       "results": "Vehicles found",
       "none": "“{{q}}” is not in the catalog",
       "noneText": "Check the spelling, or start from the list of makes.",
@@ -110,6 +111,8 @@
     },
     "confirmed": "Products for your vehicle",
     "specificationsText": "Every value has a source and the date it was checked.",
+    "previewTitle": "Compatibility is not checked in this preview",
+    "previewText": "The full site compares the vehicle with documented records and lists the products that fit.",
     "goneText": "The record may have been replaced. Choose the vehicle again."
   },
   "vin": {

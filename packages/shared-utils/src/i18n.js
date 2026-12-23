@@ -17,14 +17,16 @@ export function nest(flat) {
 /** A fresh instance per request on the server, one instance in the browser. */
 export function createI18n(lang, messages, overrides) {
   const instance = i18next.createInstance();
+  const hasOverrides = Object.keys(overrides ?? {}).length > 0;
   instance.use(initReactI18next).init({
     lng: lang,
     fallbackLng: false,
     initAsync: false,
-    resources: { [lang]: { translation: messages } },
+    // Overrides are merged into this object. The bundled texts are shared by every request of the server.
+    resources: { [lang]: { translation: hasOverrides ? structuredClone(messages) : messages } },
     interpolation: { escapeValue: false },
     returnNull: false,
   });
-  if (overrides) instance.addResourceBundle(lang, 'translation', nest(overrides), true, true);
+  if (hasOverrides) instance.addResourceBundle(lang, 'translation', nest(overrides), true, true);
   return instance;
 }

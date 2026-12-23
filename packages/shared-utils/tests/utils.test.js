@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ApiError, createApi, createFetchTransport, toQuery } from '../src/api.js';
 import { contrastRatio } from '../src/contrast.js';
 import { formatDate, formatDateTime, formatNumber, formatPrice, monthTitle } from '../src/format.js';
+import { createI18n } from '../src/i18n.js';
 import { createPersistentStore } from '../src/persistentStore.js';
 
 afterEach(() => {
@@ -74,6 +75,12 @@ describe('api', () => {
   it('skips empty parameters', () => {
     expect(toQuery({ a: 1, b: null, c: '', d: false, e: 0 })).toBe('?a=1&e=0');
   });
+});
+
+it('keeps the bundled texts unchanged when an override is applied', () => {
+  const messages = { nav: { home: 'Home', cart: 'List' } };
+  expect(createI18n('en', messages, { 'nav.home': 'Start' }).t('nav.home')).toBe('Start');
+  expect(createI18n('en', messages, {}).t('nav.home')).toBe('Home');
 });
 
 it('computes WCAG contrast', () => {

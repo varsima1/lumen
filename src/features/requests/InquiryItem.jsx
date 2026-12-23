@@ -36,11 +36,14 @@ export function InquiryItem({ entry }) {
         <p className="text-sm text-muted-foreground">
           {[product.brand?.name, variant?.sku ?? product.sku].filter(Boolean).join(', ')}
         </p>
-        <h3 className="type-item mt-1 text-lg">
-          <Link to={path} className="decoration-brand-ink decoration-2 underline-offset-4 hover:underline">
+        <h2 className="type-item mt-1 text-lg">
+          <Link
+            to={path}
+            className="-my-2.5 inline-block py-2.5 decoration-brand-ink decoration-2 underline-offset-4 hover:underline"
+          >
             <ProductName product={product} />
           </Link>
-        </h3>
+        </h2>
         {variant && <p className="mt-1">{pick(variant.name)}</p>}
         <Price item={amount(variant) == null ? product : variant} size="sm" className="mt-2.5" />
         <CompatibilityStatus compatibility={product.compatibility} className="mt-2.5" />

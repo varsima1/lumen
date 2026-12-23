@@ -10,8 +10,8 @@ export default function CatalogPage() {
     <>
       <Seo title={t('catalog.title')} description={t('catalog.description')} pathFor={() => '/products'} />
       <CatalogHead title={t('catalog.title')} text={t('catalog.description')} />
-      <div className="container-site pt-8 pb-20 lg:pt-12 lg:pb-28">
-        <Banners placement="catalog" className="mb-10" />
+      <div className="container-site pb-20 lg:pt-6 lg:pb-28">
+        <Banners placement="catalog" className="my-6 lg:mt-0" />
         <CatalogView />
       </div>
     </>

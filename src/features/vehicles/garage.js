@@ -1,5 +1,6 @@
 /** Vehicles saved on this device, and the one products are currently checked against. */
 import { createPersistentStore } from '@lumen/shared-utils/persistentStore';
+import { reportEvent } from '../../services/events.js';
 
 const GARAGE_LIMIT = 20;
 const RECENT_LIMIT = 5;
@@ -22,7 +23,10 @@ export const vehicleParams = (vehicle) =>
       )
     : undefined;
 
+/** Makes a vehicle active (null: none). Another generation than before is reported to the statistics. */
 export function selectVehicle(vehicle) {
+  if (vehicle && vehicle.generation !== activeVehicleStore.get()?.generation)
+    reportEvent('vehicle_selected', vehicle.generation);
   activeVehicleStore.set(vehicle);
   if (vehicle)
     recentVehiclesStore.set((list) =>

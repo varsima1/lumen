@@ -121,6 +121,9 @@ export const faqJsonLd = (faqs, { pick }, origin) =>
     mainEntity: faqs.map(({ question, answer }) => ({
       '@type': 'Question',
       name: pick(question),
-      acceptedAnswer: { '@type': 'Answer', text: pick(answer).replace(/\[([^\]]+)\]\([^)]+\)|[*#]/g, '$1') },
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: pick(answer).replace(/\[([^[\]]+)\]\([^)[]+\)|[*#]/g, '$1'),
+      },
     })),
   };

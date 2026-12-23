@@ -53,6 +53,8 @@ export const postQuery = (slug) => one('post', `/posts/${encodeURIComponent(slug
 export const faqsQuery = () => many('faqs', '/faqs');
 export const offersQuery = () => many('offers', '/offers');
 export const bannersQuery = (placement) => many('banners', '/banners', { placement });
+/** Library photographs with an author: media fields plus `author`, `source` (address) and `license` (name); null without an API. */
+export const creditsQuery = () => one('credits', '/credits');
 /** `token` opens the draft it was issued for. */
 export const pageQuery = (ref, token) =>
   one('page', `/pages/${encodeURIComponent(ref)}`, token ? { preview: token } : undefined);

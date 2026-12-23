@@ -22,5 +22,25 @@
     "closed": "Closed",
     "openMap": "Open map",
     "sampleNotice": "Sample contact details. An administrator needs to enter the real ones."
+  },
+  "credits": {
+    "title": "Photo credits",
+    "text": "Who took the photographs on this site and under which licence they are used.",
+    "site": "Photographs of the site",
+    "library": "Photographs of products and articles",
+    "changes": "The photographs were cropped, toned and, for products, placed on a plain background. Edited versions of CC BY-SA photographs are available under the same licence. They illustrate a category and do not show a particular product.",
+    "by": "Photo: {{author}}",
+    "source": "Original of the photograph by {{author}}",
+    "sourceShort": "Original",
+    "failed": "The complete list could not be loaded.",
+    "photo": {
+      "taillight": "Glowing red tail light in the dark",
+      "headlight": "Close-up of the headlight of a black car",
+      "finder": "Low sports car outlined by light in a dark studio",
+      "road": "Road above a green valley with snow-capped mountains behind",
+      "wheel": "Impact wrench on a wheel nut of an alloy wheel",
+      "workshop": "Workshop with red lifts and a black car",
+      "wrenches": "Open-end wrenches on a black surface"
+    }
   }
 }

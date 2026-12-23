@@ -26,7 +26,7 @@ export function ProductRow({ product, compatibility }) {
     >
       <SharedLayoutCard
         layoutId={originId}
-        className="relative row-span-2 aspect-4/5 self-start overflow-hidden rounded-md bg-stage sm:row-span-1 sm:aspect-square"
+        className="relative row-span-2 aspect-square self-start overflow-hidden rounded-md bg-stage sm:row-span-1"
       >
         <ProductImage product={product} sizes="6rem" />
       </SharedLayoutCard>

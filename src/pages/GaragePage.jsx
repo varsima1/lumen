@@ -53,7 +53,7 @@ function ActiveVehicle({ vehicle }) {
           <p className="mt-4 text-lg text-muted-foreground">{labelParts(vehicle).detail}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
-          <Button size="lg" to={to('/finder')}>
+          <Button size="lg" to={to('/finder')} className="max-sm:px-5">
             {t('garage.products')}
             <ArrowRightIcon aria-hidden />
           </Button>

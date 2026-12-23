@@ -26,7 +26,7 @@ export function VehicleChip({ className }) {
       >
         <span className="relative">
           <CarFrontIcon className="size-5.5" strokeWidth={1.75} aria-hidden />
-          {vehicle && <span className="absolute -right-1 -bottom-1 h-2.5 w-1 -skew-x-[14deg] bg-brand" />}
+          {vehicle && <span className="absolute inset-x-0.5 -bottom-1.5 h-[3px] -skew-x-[14deg] bg-brand" />}
         </span>
         <span className="truncate max-xl:hidden">{title ?? t('garage.choose')}</span>
       </Button>

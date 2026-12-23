@@ -12,8 +12,12 @@ const PRICE_SIZES = {
   lg: ['text-4xl sm:text-5xl', 'text-base'],
 };
 
-/** Icons on a picture stand in notches of the page colour, so they are readable on any photograph. */
-export const NOTCH = 'rounded-none bg-background hover:bg-muted';
+/**
+ * Icon buttons on a picture: a target of 44 px whose visible plate is only 32 px, slightly transparent and
+ * away from the corner. The icon is readable on any photograph and the picture keeps its outline.
+ */
+export const ON_PICTURE =
+  "isolate bg-transparent hover:bg-transparent before:absolute before:inset-1.5 before:-z-1 before:rounded-md before:bg-background/85 before:transition-colors hover:before:bg-background [&_svg:not([class*='size-'])]:size-4.5";
 
 /** Product name whose technical codes ("5W-30") never break at the hyphen. */
 export function ProductName({ product }) {

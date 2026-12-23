@@ -4,8 +4,9 @@ import photoLarge from './images/finder-front-1600.webp';
 import photoSmall from './images/finder-front-800.webp';
 
 /**
- * Graphite opening of the finder pages. The photograph has the colour of the band as its background, so it
- * needs neither an edge nor a shade; it stands beside the title and never under the controls.
+ * Graphite opening of the finder pages. The file of the photograph already fades into the colour of the band on
+ * every side; a CSS mask over its few dark tones would show as stripes. It stands beside the title and never
+ * under the controls.
  */
 export function FinderBand({ trailTitle, heading, className, children }) {
   return (
@@ -24,7 +25,7 @@ export function FinderBand({ trailTitle, heading, className, children }) {
         height={760}
         alt=""
         fetchPriority="high"
-        className="absolute top-(--header-height) right-0 -z-10 h-auto [mask-image:linear-gradient(90deg,transparent,#000_28%)] w-[130vw] max-w-none max-lg:-right-[12vw] lg:top-6 lg:w-[62vw] 3xl:w-[68rem]"
+        className="absolute top-(--header-height) right-0 -z-10 h-auto w-[130vw] max-w-none max-lg:-right-[12vw] lg:top-6 lg:w-[62vw] 3xl:w-[68rem]"
       />
       <div className="container-site pt-6 pb-14 lg:pt-8 lg:pb-20">
         <PageTrail title={trailTitle} />

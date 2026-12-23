@@ -52,7 +52,7 @@ export function LanguageMenu({
           <Button
             variant={buttonVariant}
             className={cn('px-3', className)}
-            aria-label={`${t('common.language')}: ${LANGUAGES.find(({ code }) => code === lang)?.name}`}
+            aria-label={`${lang.toUpperCase()}, ${t('common.language')}: ${LANGUAGES.find(({ code }) => code === lang)?.name}`}
           >
             {lang.toUpperCase()}
             <ChevronDownIcon className="size-4" aria-hidden />

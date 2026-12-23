@@ -10,7 +10,7 @@ export function SearchField({ className }) {
   return (
     <button
       type="button"
-      aria-label={`${t('search.open')}: ${t('search.placeholder')}`}
+      aria-label={`${t('search.placeholderShort')}: ${t('search.open')}`}
       aria-haspopup="dialog"
       aria-keyshortcuts="Control+K Meta+K /"
       onClick={open}
@@ -22,7 +22,7 @@ export function SearchField({ className }) {
       )}
     >
       <SearchIcon className="size-4.5 shrink-0" strokeWidth={1.75} aria-hidden />
-      <span className="truncate">{t('search.placeholder')}</span>
+      <span className="truncate">{t('search.placeholderShort')}</span>
     </button>
   );
 }
